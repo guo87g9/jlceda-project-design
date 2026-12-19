@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电路仿真 · 实验记录</title>
+<style>
+:root{--ink:#142f36;--muted:#586f76;--accent:#007461;--line:#d9e2e1;--wash:#eef3f2}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:var(--ink);font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}main,.wrap{max-width:1500px;padding:0 4vw;margin:auto}
+header{color:#f3fffb;background:#0c3035;border-bottom:4px solid #2fc8a4;padding:22px 0 32px}header .bar,.tools,nav,.heading,.legend,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar,.heading{justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:2px;color:#8df2d5;font-weight:650}
+h1{font-size:clamp(26px,3.2vw,44px);letter-spacing:-1px;line-height:1.25;margin:26px 0 6px}h2{font-size:21px;margin:0}h3{font-size:16px;margin:0 0 4px}
+p{margin:0 0 10px}#meta{font:13px/1.9 Consolas,monospace;color:#afd3ce}#summary{max-width:1060px;margin-top:15px;font-size:16px;color:#eefaf8}
+button,input,select{border:1px solid #c8d5d4;border-radius:7px;padding:8px 12px;font:inherit;color:inherit;background:white}button{cursor:pointer;font-weight:600}button:hover{background:#e2f4ee;color:#006250}header button{background:#144349;border-color:#416366;color:#dcf8ee}
+button:disabled{opacity:.38;cursor:default}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:-15px}.metric,article{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}.metric b{display:block;letter-spacing:-.7px;font-size:27px;margin:4px 0;font-variant-numeric:tabular-nums}.muted,small,.note{font-size:13px;color:var(--muted)}.metric small{display:block}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:#f5f7f6;padding-top:14px}nav a{color:#34555a;text-decoration:none;font-weight:600;padding:10px 9px;border-bottom:3px solid transparent}nav a:hover{color:var(--accent);border-color:currentColor}
+section{margin:26px 0 32px;scroll-margin:86px}.heading{margin-bottom:13px}.heading span{color:var(--accent);font:600 13px Consolas,monospace;margin-right:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}canvas{display:block;touch-action:pan-y;width:100%;height:300px;margin:8px 0}.legend{min-height:36px}.legend button{font-size:12px;display:flex;align-items:center;gap:6px;padding:4px 8px}.legend i{width:15px;height:3px;border-radius:3px}.off{text-decoration:line-through;opacity:.45}
+.readout{min-height:44px;padding:10px;border-radius:6px;background:var(--wash);font:13px/1.75 Consolas,monospace;overflow-wrap:anywhere}
+.list{display:grid;gap:14px}.scroll{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:7px;margin-top:12px}table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}th{background:#eaf1ef;position:sticky;top:0;color:#285451;font-size:13px;cursor:pointer}td:last-child{white-space:normal;min-width:116px}tr:hover{background:#edf9f6}.attention{color:#a14313;background:#fff5e8;font-weight:600}footer{border-top:1px solid var(--line);padding:20px 0 44px;color:var(--muted)}.pages{margin-top:12px;justify-content:flex-end}input{max-width:200px}.list ul{padding-left:20px;margin:8px 0;overflow-wrap:anywhere}li{margin:8px 0}a{color:var(--accent)}.tag{font-size:12px;font-weight:600;color:#145d52}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric b{font-size:22px}article,.metric{padding:14px}canvas{height:254px}nav{position:static}input{max-width:160px}}
+@media print{nav,button,input,.pages,.tools{display:none!important}header{color:#123;background:white}#meta,#summary,.logo{color:#234}article,.metric{break-inside:avoid}.grid{grid-template-columns:1fr}.scroll{max-height:none;overflow:visible}body{font-size:11px}.metrics{margin-top:8px}.scroll table{font-size:10px}td,th{white-space:normal;overflow-wrap:anywhere;padding:4px}}
+</style>
+<body>
+<header><div class="wrap"><div class="bar"><div class="logo"><svg width="36" height="26" viewBox="0 0 36 26" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 14H8L12 3L19 23L24 9L27 14H35"/></svg>电路仿真 · 实验记录</div><div class="tools"><button id="export">下载全部数据</button><button onclick="window.print()">打印当前视图</button></div></div>
+<h1 id="title"></h1><div id="meta"></div><p id="summary"></p></div></header>
+<main><div class="metrics" id="metrics"></div><nav id="nav"></nav>
+<section id="waves"><div class="heading"><h2><span>01</span>波形与频响</h2><small>移动指针读数 · 点图例隐藏曲线 · 聚焦后可按 ← →</small></div><div class="grid" id="charts"></div></section>
+<section id="results"><div class="heading"><h2><span>02</span>工况与复核</h2><small>点列名排序 · 按表筛选和导出</small></div><div class="list" id="tables"></div></section>
+<section id="scope"><div class="heading"><h2><span>03</span>模型与依据</h2></div><div class="list" id="notes"></div></section>
+<footer>本地离线报告　/　数值取决于模型、输入与扫描范围。打印只含当前视图，完整数据请下载。</footer></main>
+<script type="application/json" id="data">__SIMULATION_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent);
+function el(p,tag,txt,cl){const e=document.createElement(tag);if(txt!=null)e.textContent=String(txt);if(cl)e.className=cl;p.append(e);return e}
+function download(name,str,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([str],{type}));a.href=url;a.download=name.replace(/[\\/:*?"<>|]/g,'-');a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+function csv(name,cols,rows){let quote=x=>{let v=String(x??'');if(typeof x==='string'&&/^\s*[=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'};download(name+'.csv','\ufeff'+[cols,...rows].map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+function button(p,text,fn){let b=el(p,'button',text);b.onclick=fn;return b}
+document.title=D.title+' · '+D.revision;$('title').textContent=D.title;$('meta').textContent=[D.revision,D.model,D.generated].join('　 /　 ');$('summary').textContent=D.summary;
+$('export').onclick=()=>download(D.title+'.json',JSON.stringify(D,null,2),'application/json');
+for(const [k,v,note] of D.metrics||[]){let box=el($('metrics'),'article',null,'metric');el(box,'div',k,'tag');el(box,'b',v);el(box,'small',note)}
+for(const [key,label,list] of [['waves','波形与频响',D.charts],['results','工况与复核',D.tables],['scope','模型与依据',D.notes]]){
+ if(!list?.length){$(key).hidden=true;continue}let a=el($('nav'),'a',label);a.href='#'+key
+}
+const colors=['#008471','#d66a20','#3967cc','#ac4595','#676819','#92402d'],fmt=v=>Number(v.toPrecision(5)).toString();
+function chart(o){
+ const box=el($('charts'),'article'),head=el(box,'div',null,'heading'),names=Object.keys(o.series),x=o.x,hid=new Set();
+ el(head,'h3',o.title);button(head,'导出 CSV',()=>csv(o.title,[o.xname,...names],x.map((v,i)=>[v,...names.map(k=>o.series[k][i])])));
+ const legend=el(box,'div',null,'legend'),c=el(box,'canvas'),ctx=c.getContext('2d'),read=el(box,'div',null,'readout');
+ c.tabIndex=0;c.setAttribute('aria-label',o.title);if(o.note)el(box,'p',o.note,'note');
+ let pick=o.index??0,px=[];
+ names.forEach((n,i)=>{let b=button(legend,'',()=>{if(hid.has(n))hid.delete(n);else if(hid.size<names.length-1)hid.add(n);b.classList.toggle('off',hid.has(n));draw()});el(b,'i').style.background=colors[i%colors.length];el(b,'span',n)});
+ function draw(){
+ const w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;if(!w||!h)return;
+ c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.font='12px Segoe UI,Microsoft YaHei';ctx.lineWidth=1;
+ const left=56,top=29,right=w-18,bottom=h-46,tx=v=>o.log?Math.log10(v):v,a=tx(x[0]),b=tx(x.at(-1)),active=names.filter(n=>!hid.has(n));
+ let lo=Infinity,hi=-Infinity;for(let n of active)for(let v of o.series[n]){lo=Math.min(v,lo);hi=Math.max(v,hi)}
+ let pad=(hi-lo||1)*.09;lo-=pad;hi+=pad;
+ const X=v=>left+(v-a)/(b-a)*(right-left),Y=v=>bottom-(v-lo)/(hi-lo)*(bottom-top);
+ px=x.map(v=>X(tx(v)));
+ function line(x1,y1,x2,y2,color='#dfe8e7'){ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+ ctx.fillStyle='#52676e';ctx.fillText(o.yname||'',4,15);ctx.textAlign='right';
+ for(let i=0;i<=5;i++){let v=lo+(hi-lo)*i/5,y=Y(v);line(left,y,right,y);ctx.fillText(String(+v.toPrecision(3)),left-7,y+4)}
+ if(lo<0&&hi>0)line(left,Y(0),right,Y(0),'#a2b2b3');ctx.textAlign='center';
+ let ticks=w<480?3:5;
+ for(let i=0;i<=ticks;i++){let v=a+(b-a)*i/ticks,xp=X(v),t=o.log?10**v:v;line(xp,top,xp,bottom);ctx.fillText(String(+t.toPrecision(3)),Math.min(w-26,xp),bottom+17)}
+ ctx.fillText(o.xname+(o.log?' · 对数':''),(left+right)/2,h-4);
+ line(px[pick],top,px[pick],bottom,'#506675');
+ for(let n of active){let color=colors[names.indexOf(n)%colors.length],s=o.series[n];ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();s.forEach((v,j)=>j?ctx.lineTo(px[j],Y(v)):ctx.moveTo(px[j],Y(v)));ctx.stroke();ctx.beginPath();ctx.fillStyle=color;ctx.arc(px[pick],Y(s[pick]),4,0,2*Math.PI);ctx.fill()}
+ read.textContent=[o.xname+' '+fmt(x[pick]),...active.map(n=>n+' '+fmt(o.series[n][pick]))].join('  ·  ');
+ }
+ c.onpointermove=e=>{let p=e.clientX-c.getBoundingClientRect().left,l=0,r=x.length-1;while(l<r){let m=(l+r)>>1;if(px[m]<p)l=m+1;else r=m}pick=l&&p-px[l-1]<px[l]-p?l-1:l;draw()};
+ c.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pick=Math.max(0,Math.min(x.length-1,pick+(e.key==='ArrowLeft'?-1:1)));draw()}};
+ new ResizeObserver(draw).observe(c);draw()
+}
+for(const c of D.charts||[])chart(c);
+function table(o,i){
+ const box=el($('tables'),'article');box.id='table'+i;box.style.scrollMarginTop='90px';
+ const head=el(box,'div',null,'heading'),title=el(head,'h3',o.title),tools=el(head,'div',null,'tools');
+ let q=el(tools,'input');q.type='search';q.placeholder='筛选本表…';q.setAttribute('aria-label','筛选 '+o.title);
+ button(tools,'导出 CSV',()=>csv(o.title,o.cols,filtered));
+ if(o.note)el(box,'p',o.note,'note');
+ let wrap=el(box,'div',null,'scroll'),t=el(wrap,'table'),tr=el(el(t,'thead'),'tr'),body=el(t,'tbody'),page=el(box,'div',null,'tools pages'),count=el(page,'small');
+ let filtered=o.rows.slice(),n=0,lim=60,col=-1,dir=1;
+ let prev=button(page,'上一页',()=>{n--;show()}),next=button(page,'下一页',()=>{n++;show()});
+ function show(){
+ body.replaceChildren();wrap.scrollTop=0;
+ for(let r of filtered.slice(n*lim,(n+1)*lim)){let tr=el(body,'tr');for(let v of r)el(tr,'td',v??'—',typeof v==='string'&&/不足|超限|未达|待核|越限|待查/.test(v)?'attention':'')}
+ count.textContent=filtered.length?(n*lim+1)+'–'+Math.min(filtered.length,(n+1)*lim)+' / '+filtered.length+' 项':'没有符合项';
+ prev.disabled=n<=0;next.disabled=(n+1)*lim>=filtered.length;
+ [...tr.children].forEach((v,i)=>{v.textContent=o.cols[i]+(i===col?(dir>0?' ↑':' ↓'):'')})
+ }
+ function filter(){n=0;let search=q.value.toLowerCase().trim();filtered=o.rows.filter(r=>!search||r.join(' ').toLowerCase().includes(search));
+ if(col>=0)filtered.sort((a,b)=>dir*(typeof a[col]==='number'&&typeof b[col]==='number'?a[col]-b[col]:String(a[col]).localeCompare(String(b[col]),'zh',{numeric:true})));show()}
+ o.cols.forEach((name,j)=>{let th=el(tr,'th',name);th.tabIndex=0;th.onclick=()=>{dir=col===j?-dir:1;col=j;filter()};th.onkeydown=e=>{if(e.key==='Enter')th.click()}});
+ q.oninput=filter;show();
+}
+(D.tables||[]).forEach(table);
+for(const group of D.notes||[]){
+ let box=el($('notes'),'article');el(box,'h3',group.title);let ul=el(box,'ul');
+ for(let line of group.lines){
+ let li=el(ul,'li');if(Array.isArray(line)&&/^https?:\/\//.test(line[1])){let a=el(li,'a',line[0]);a.href=line[1];a.target='_blank';a.rel='noreferrer noopener'}else li.textContent=String(line)
+ }
+}
+</script></body></html>

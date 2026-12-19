@@ -1,0 +1,4 @@
+interface:
+  display_name: "JLCEDA & EasyEDA Pro Circuit Design"
+  short_description: "Design schematics, route PCBs and review manufacturing files"
+  default_prompt: "Use $jlceda-project-design to design or review my circuit and summarize the evidence and remaining questions."

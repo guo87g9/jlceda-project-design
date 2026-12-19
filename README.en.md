@@ -1,0 +1,40 @@
+# JLCEDA / EasyEDA Pro Circuit Design Skill
+
+[简体中文](README.md) · **English** · [Releases](https://github.com/guo87g9/jlceda-project-design/releases) · [MIT](LICENSE)
+
+Use Codex, Claude Code or another local AI assistant to plan a circuit, check a schematic pin by pin, inspect actual copper and return paths on a multilayer PCB, and reconcile manufacturing files. Review exports offline or work with a connected Pro desktop editor.
+
+| Language | Download | Setup | Skill entry |
+| --- | --- | --- | --- |
+| English | [English ZIP](https://github.com/guo87g9/jlceda-project-design/releases/latest/download/jlceda-project-design-en.zip) | [Getting started](en/jlceda-project-design/START-HERE.md) | [SKILL.md](en/jlceda-project-design/SKILL.md) |
+| 简体中文 | [中文版 ZIP](https://github.com/guo87g9/jlceda-project-design/releases/latest/download/jlceda-project-design-zh-CN.zip) | [中文教程](zh-CN/jlceda-project-design/START-HERE.md) | [SKILL.md](zh-CN/jlceda-project-design/SKILL.md) |
+
+## Install
+
+Choose one edition. Unzip the package and open the `jlceda-project-design` directory containing `SKILL.md`. If you cloned this repository, use `en/jlceda-project-design` or `zh-CN/jlceda-project-design`. Both editions share the same skill ID.
+
+| Client | Install with Python 3.9+ | Invoke in a new conversation |
+| --- | --- | --- |
+| Codex | `python scripts/install.py codex` | `$jlceda-project-design` |
+| Claude Code | `python scripts/install.py claude` | `/jlceda-project-design` |
+
+Use `py -3` on Windows or `python3` on macOS/Linux if needed. Add `--dry-run` to inspect the destination. The installer stops if the skill already exists. See [manual installation and offline self-checks](en/jlceda-project-design/START-HERE.md).
+
+## Try a read-only review
+
+> Use $jlceda-project-design to inspect my six-layer buck converter. Follow the input protection, switch, inductor, output and return paths. Distinguish capacitor branches from the main load path. Report each bottleneck by layer, net, coordinates and measured clearance.
+
+| Task | Workflow |
+| --- | --- |
+| [New design or revision](en/jlceda-project-design/references/intake-and-prompts.md) | Clarify requirements in rounds and present the design brief for approval. |
+| [Schematics](en/jlceda-project-design/references/schematic.md) | Map design intent and vendor pin tables to symbols, footprints and nets. |
+| [PCB and fabrication](en/jlceda-project-design/references/pcb.md) | Plan reference planes and short loops. Inspect parallel copper, vias, Kelvin sensing, solder windows and markings. |
+| [Crystals](en/jlceda-project-design/references/crystal.md) | Check guard grounds, stitching, keepouts and length for the selected devices and layer count. |
+| [Circuit simulation](en/jlceda-project-design/references/simulation.md) | Connect a project solver or load completed results, screen spacing by net-pair voltage and open an offline HTML report. |
+| [Export reconciliation](en/jlceda-project-design/references/exports.md) | Compare netlists, physical pad counts, BOMs and pick-and-place data. |
+
+## Requirements and scope
+
+The bundled tools use the Python standard library. Native editing requires [a Pro desktop client and working CLI](en/jlceda-project-design/references/first-connect.md). Supply the project's design files, models and solver. The report generator needs real results. Offline checks and DRC do not establish thermal performance, insulation or loop stability.
+
+This community skill is released under the [MIT License](LICENSE). References are linked in the guides. When reporting an issue, include the client version, sanitized input, expected outcome and observed behavior.

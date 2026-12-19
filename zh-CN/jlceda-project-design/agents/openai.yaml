@@ -1,0 +1,4 @@
+interface:
+  display_name: "嘉立创 AI 画电路 · 简体中文"
+  short_description: "从原理图到 PCB 布线，支持续画改版、网表核对与打样前审查"
+  default_prompt: "请用 $jlceda-project-design 按我的需求设计或复核电路，用中文说明结论和待核项。"
