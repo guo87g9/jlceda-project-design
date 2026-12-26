@@ -13,6 +13,10 @@ FILES = (
     "references/exports.md", "scripts/check_exports.py", "scripts/check_wires.py",
     "references/crystal.md", "references/simulation.md",
     "scripts/simulate.py", "assets/simulation.html",
+    "references/electrical-review.md", "scripts/check_limits.py",
+    "references/board-review.md", "scripts/board_review.py",
+    "references/rail-review.md", "scripts/check_rail.py",
+    "references/adc-review.md", "scripts/check_adc.py",
     "scripts/selftest.py", "scripts/install.py", "SKILL.md",
 )
 

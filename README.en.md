@@ -29,6 +29,9 @@ Use `py -3` on Windows or `python3` on macOS/Linux if needed. Add `--dry-run` to
 | [New design or revision](en/jlceda-project-design/references/intake-and-prompts.md) | Clarify requirements in rounds and present the design brief for approval. |
 | [Schematics](en/jlceda-project-design/references/schematic.md) | Map design intent and vendor pin tables to symbols, footprints and nets. |
 | [PCB and fabrication](en/jlceda-project-design/references/pcb.md) | Plan reference planes and short loops. Inspect parallel copper, vias, Kelvin sensing, solder windows and markings. |
+| [ADC and RF interference](en/jlceda-project-design/references/adc-review.md) | Screen acquisition time and compare quiet, matched-load and TX readings with separate timeout counts. |
+| [Supply waveforms](en/jlceda-project-design/references/rail-review.md) | Locate the worst input and load margins in simultaneous rail captures. |
+| [Electrical limits](en/jlceda-project-design/references/electrical-review.md) and [board review](en/jlceda-project-design/references/board-review.md) | Check logic, I²C pull-ups, minimum dimensions, candidate paths, resistive loss and differential skew. |
 | [Crystals](en/jlceda-project-design/references/crystal.md) | Check guard grounds, stitching, keepouts and length for the selected devices and layer count. |
 | [Circuit simulation](en/jlceda-project-design/references/simulation.md) | Connect a project solver or load completed results, screen spacing by net-pair voltage and open an offline HTML report. |
 | [Export reconciliation](en/jlceda-project-design/references/exports.md) | Compare netlists, physical pad counts, BOMs and pick-and-place data. |

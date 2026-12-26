@@ -29,6 +29,9 @@ Windows 也可使用 `py -3`，macOS 和 Linux 可使用 `python3`。支持 `--d
 | [新板与改版](zh-CN/jlceda-project-design/references/intake-and-prompts.md) | 分轮确认关键参数，先展示完整设计提示词，用户确认后执行。 |
 | [原理图](zh-CN/jlceda-project-design/references/schematic.md) | 从手册和设计意图建立逐脚表，检查符号、封装及网络映射。 |
 | [PCB 与制造](zh-CN/jlceda-project-design/references/pcb.md) | 先规划参考面与短回路，核对并联铜、分流孔、Kelvin 采样、补锡开窗和丝印。 |
+| [ADC 与射频干扰](zh-CN/jlceda-project-design/references/adc-review.md) | 估算采样建立时间，比较静默、等效负载和发射三组码值，分开统计超时与偏移。 |
+| [电源波形](zh-CN/jlceda-project-design/references/rail-review.md) | 检查稳压器输入、输出与负载端同步波形，定位最低裕量。 |
+| [电气裕量](zh-CN/jlceda-project-design/references/electrical-review.md)与[板级复核](zh-CN/jlceda-project-design/references/board-review.md) | 检查逻辑电平、I²C 上拉、最小尺寸、候选通路、铜损和差分偏斜。 |
 | [晶振](zh-CN/jlceda-project-design/references/crystal.md) | 用到具体器件时，按板层核对护环、过孔、禁布和长度。 |
 | [电路仿真](zh-CN/jlceda-project-design/references/simulation.md) | 接入实际求解器或已有结果，按网络压差筛查间距，生成并打开离线 HTML 报告。 |
 | [文件核对](zh-CN/jlceda-project-design/references/exports.md) | 对比网表、实体焊盘、物料清单和贴片坐标，输出可追溯的差异。 |

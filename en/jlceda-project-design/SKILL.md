@@ -1,6 +1,6 @@
 ---
 name: jlceda-project-design
-description: Design and review schematics, PCBs and manufacturing exports in JLCEDA or EasyEDA Pro using lceda-pro or easyeda-pro. Use for first connection, project revisions, ECOs, footprint changes, power routing, ground planes, clearance, solder reinforcement, silkscreen, circuit simulation, or offline netlist, BOM, placement and Gerber review.
+description: Diagnose ADC acquisition, supply noise, LDO headroom and RF interference. Design and review schematics, PCBs and manufacturing exports in JLCEDA or EasyEDA Pro using lceda-pro or easyeda-pro. Use for first connection, project revisions, ECOs, footprint changes, power routing, ground planes, clearance, solder reinforcement, silkscreen, circuit simulation, or offline netlist, BOM, placement and Gerber review.
 metadata:
   short-description: EasyEDA Pro and JLCEDA schematic design, PCB layout and review
 ---
@@ -15,6 +15,10 @@ Identify the deliverable before selecting a workflow. File review does not requi
 | --- | --- |
 | New board or first revision request | [Requirements and approval](references/intake-and-prompts.md). Ask in rounds, show the complete design prompt, wait for confirmation. |
 | Installation, first connection, interrupted work or resuming a project | [Connection and recovery](references/first-connect.md). Preserve existing sessions. |
+| ADC acquisition, supply noise or RF interference | Use the [ADC guide](references/adc-review.md) and [check_adc.py](scripts/check_adc.py) to separate timing, invalid reads, DC shifts and noise. |
+| Supply droop, decoupling and LDO headroom | [Supply review](references/rail-review.md) and [check_rail.py](scripts/check_rail.py) for simultaneous waveforms. |
+| Placement alternatives, EMC, heat, insulation or skew | [Board review](references/board-review.md) and [board_review.py](scripts/board_review.py) for supplied measurements and paths. |
+| Logic, pull-ups and minimum rules | [Electrical review](references/electrical-review.md) and [check_limits.py](scripts/check_limits.py) for worst-case margins. |
 | Schematic, part change, symbol or pin review | [Schematic design](references/schematic.md). Preflight a batch of Source wires with [check_wires.py](scripts/check_wires.py) when Python is available. |
 | ECO, routing, copper, spacing or fabrication review | [PCB design](references/pcb.md). Plan power and return paths first. |
 | Outlines, markings or finished board preview | [Silkscreen](references/pcb.md#silkscreen-and-assembly). Keep outlines and polarity. Hide printed designators by default; retain them in assembly records. |

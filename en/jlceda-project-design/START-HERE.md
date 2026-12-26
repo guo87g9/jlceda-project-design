@@ -32,7 +32,9 @@ Use `py -3` on Windows or `python3` on macOS/Linux if appropriate. Add `--dry-ru
 python scripts/selftest.py
 ```
 
-The script works with temporary example data. `PASS 8/8 offline checks` covers detection of selected wiring, net, pad, footprint and coordinate unit differences. It does not check the editor connection. The design guides can be used without Python.
+The temporary synthetic tests show `PASS 20/20 offline checks` for wiring, exports, assembly, electrical limits, board review, rails and ADC diagnostics. These checks do not test editor connectivity or actual hardware. The guides work without Python.
+
+To upgrade, back up the old skill outside the discovery folders. Move the old version out of discovery before installing. Compare the files and merge any local rules after testing. Activate one language at a time.
 
 ## 3. Try a request
 

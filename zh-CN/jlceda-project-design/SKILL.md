@@ -1,6 +1,6 @@
 ---
 name: jlceda-project-design
-description: 用嘉立创 EDA 专业版（JLCEDA / EasyEDA Pro、lceda-pro / easyeda-pro）进行原理图绘制与审查、PCB 布局布线、大电流铜皮与补锡开窗、飞线补强、封装丝印和位号、动态耐压间距、电路仿真与自动打开网页报告、旧工程续画/改版、ECO、封装替换、网表核对及 BOM、坐标、Gerber 打样前复核。也适用于只读检查相关导出文件。
+description: ADC 采样精度、电源噪声、LDO 压差与射频干扰排查。用嘉立创 EDA 专业版（JLCEDA / EasyEDA Pro、lceda-pro / easyeda-pro）进行原理图绘制与审查、PCB 布局布线、大电流铜皮与补锡开窗、飞线补强、封装丝印和位号、动态耐压间距、电路仿真与自动打开网页报告、旧工程续画/改版、ECO、封装替换、网表核对及 BOM、坐标、Gerber 打样前复核。也适用于只读检查相关导出文件。
 metadata:
   short-description: 嘉立创 EDA 专业版 AI 画电路、改板、审图与制造文件复核
 ---
@@ -15,6 +15,10 @@ metadata:
 | --- | --- |
 | 首次提出新板或改版需求 | [立项与问答](references/intake-and-prompts.md)，多轮问答 → 助手展示完整提示词 → 用户明确确认后再执行 |
 | 安装、首次连接、断线、已有工程续画 | [连接与恢复](references/first-connect.md)，复用已确认信息，保留用户窗口 |
+| ADC 采样精度、电源噪声与射频干扰 | 读[ADC 复核](references/adc-review.md)，用 [check_adc.py](scripts/check_adc.py) 检查采样建立与分组码值，区分读取失败、偏移和波动 |
+| 候选摆位与寻路、EMC、铜损温升、绝缘、差分偏斜或历史间距表 | 读[板级定量复核](references/board-review.md)，有可核验输入时运行 [board_review.py](scripts/board_review.py) |
+| 无线发射掉电、负载阶跃、LDO 压差、去耦绕行或电源波形 | 按[供电与去耦复核](references/rail-review.md)追踪实铜和回流，有同步数据时用 [check_rail.py](scripts/check_rail.py) 核算余量 |
+| 原理图接口、电气裕量、PCB 规则或打样审查 | 按[电气与布局复核](references/electrical-review.md)逐项取证，有输入时用 [check_limits.py](scripts/check_limits.py) 检查推挽电平、I²C 上拉和最小尺寸 |
 | 画原理图、查错、换芯片或封装 | [从规格到逐脚核对](references/schematic.md)，核对电路意图、实际连接和阅读效果。具备 Python 环境时，批量 Source 连线前用 [check_wires.py](scripts/check_wires.py) 预检当前模块 |
 | ECO、布局、布线、铺铜、耐压间距或出图 | [PCB 与制造复核](references/pcb.md)，先规划电源和完整地平面、主干铺铜与短回路，再按需做晶振等长包地、成组引线和转角检查 |
 | 阻容轮廓、位号、丝印或成板预览 | [板面丝印与装配标记](references/pcb.md#板面丝印与装配标记)：默认保留阻容轮廓、极性及功能文字，成板丝印隐藏位号，工程与装配资料保留位号 |
