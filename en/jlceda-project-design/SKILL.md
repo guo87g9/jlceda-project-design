@@ -1,6 +1,6 @@
 ---
 name: jlceda-project-design
-description: Diagnose ADC acquisition, supply noise, LDO headroom and RF interference. Design and review schematics, PCBs and manufacturing exports in JLCEDA or EasyEDA Pro using lceda-pro or easyeda-pro. Use for first connection, project revisions, ECOs, footprint changes, power routing, ground planes, clearance, solder reinforcement, silkscreen, circuit simulation, or offline netlist, BOM, placement and Gerber review.
+description: Review three-output supplies, board-to-board cables, USB-C sinks, inrush, reset, debug backfeed and boot straps. Diagnose ADC acquisition, PWM sampling, aliasing, first readings after switching channels, supply noise, LDO headroom and RF interference. Design and review schematics, PCBs and manufacturing exports in JLCEDA or EasyEDA Pro using lceda-pro or easyeda-pro. Use for first connection, project revisions, ECOs, footprint changes, power routing, ground planes, clearance, solder reinforcement, silkscreen, circuit simulation, or offline netlist, BOM, placement and Gerber review.
 metadata:
   short-description: EasyEDA Pro and JLCEDA schematic design, PCB layout and review
 ---
@@ -15,6 +15,11 @@ Identify the deliverable before selecting a workflow. File review does not requi
 | --- | --- |
 | New board or first revision request | [Requirements and approval](references/intake-and-prompts.md). Ask in rounds, show the complete design prompt, wait for confirmation. |
 | Installation, first connection, interrupted work or resuming a project | [Connection and recovery](references/first-connect.md). Preserve existing sessions. |
+| [Three-output supplies and harnesses](references/multi-output.md) | Check all eight load combinations and verify cable contacts separately from mounting pads. [check_supply.py](scripts/check_supply.py) |
+| [Debug backfeed and boot straps](references/debug-power.md) | Check receiver pin stress when unpowered and strap margins across reset release. [check_debug.py](scripts/check_debug.py) |
+| [Hot-plug and reset](references/startup.md) | Check inrush, limiting and supply stability before reset release. [check_startup.py](scripts/check_startup.py) |
+| [USB-C sinks and charging](references/usb-c-sink.md) | Trace reversible contacts, charger branches and shared current and voltage budgets. [check_limits.py](scripts/check_limits.py) |
+| Buck ripple, PWM triggers, aliasing or first readings after channel changes | Use [sampling timing](references/sampling.md) and [check_sampling.py](scripts/check_sampling.py) to check per-channel foldback, acquisition windows, phase changes and predecessor-dependent shifts. |
 | ADC acquisition, supply noise or RF interference | Use the [ADC guide](references/adc-review.md) and [check_adc.py](scripts/check_adc.py) to separate timing, invalid reads, DC shifts and noise. |
 | Supply droop, decoupling and LDO headroom | [Supply review](references/rail-review.md) and [check_rail.py](scripts/check_rail.py) for simultaneous waveforms. |
 | Placement alternatives, EMC, heat, insulation or skew | [Board review](references/board-review.md) and [board_review.py](scripts/board_review.py) for supplied measurements and paths. |

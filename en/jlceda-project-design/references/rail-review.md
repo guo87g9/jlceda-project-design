@@ -10,7 +10,7 @@ Use for low-voltage systems. If waveforms are unavailable, report the location, 
 
 ## Synchronized measurements
 
-Capture load assertion and release during operation. Measure the regulator input, output and load pin against their respective local grounds using suitable differential probes or verified common grounding. Avoid bridging ground domains through scope clips. Record trigger, bandwidth, sampling, uncertainty, timing skew, EN, reset reason and load current. Handle startup separately per [reset timing](electrical-review.md).
+Capture load assertion and release during operation. Measure the regulator input, output and load pin against their respective local grounds using suitable differential probes or verified common grounding. Avoid bridging ground domains through scope clips. Record trigger, bandwidth, sampling, uncertainty, timing skew, EN, reset reason and load current. Follow [startup](startup.md) and [reset timing](electrical-review.md) for ramps.
 
 Run [check_rail.py](../scripts/check_rail.py) from the skill directory. Provide UTF-8 CSV with increasing time in µs and simultaneous voltage samples. Use project limits in place of the synthetic example.
 

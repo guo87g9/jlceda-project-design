@@ -32,7 +32,7 @@ Use `py -3` on Windows or `python3` on macOS/Linux if appropriate. Add `--dry-ru
 python scripts/selftest.py
 ```
 
-The temporary synthetic tests show `PASS 20/20 offline checks` for wiring, exports, assembly, electrical limits, board review, rails and ADC diagnostics. These checks do not test editor connectivity or actual hardware. The guides work without Python.
+The temporary synthetic tests show `PASS 54/54 offline checks` for wiring, exports, assembly, electrical limits, board review, rails, ADC, PWM, USB-C, startup, debug and three-output supply checks. These checks do not test editor connectivity or actual hardware. The guides work without Python.
 
 To upgrade, back up the old skill outside the discovery folders. Move the old version out of discovery before installing. Compare the files and merge any local rules after testing. Activate one language at a time.
 
@@ -47,6 +47,8 @@ Append a task to the invocation above:
 - **Power:** "Inspect each layer of the power path and its return. Compare bare copper, solder and an insulated jumper. Mark manual work on front and back views."
 - **Silkscreen:** "Keep resistor and capacitor outlines and polarity. Hide printed references and retain them on the assembly drawing."
 - **Clock:** "Look up the selected IC and crystal, then review shielding and routing for this stackup."
+- [Three outputs and cables](references/multi-output.md) · [USB-C](references/usb-c-sink.md) · [Startup](references/startup.md) · [Debug backfeed](references/debug-power.md)
+- **PWM sampling**  Use the [sampling guide](references/sampling.md) to check buck ripple aliases, each acquisition across duty changes and first readings by predecessor.
 - **Simulation:** "Run the supplied model with the project inputs and open an offline report." See [simulation](references/simulation.md) for model requirements.
 
 ## 4. Edit a native project

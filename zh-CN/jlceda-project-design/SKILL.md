@@ -1,6 +1,6 @@
 ---
 name: jlceda-project-design
-description: ADC 采样精度、电源噪声、LDO 压差与射频干扰排查。用嘉立创 EDA 专业版（JLCEDA / EasyEDA Pro、lceda-pro / easyeda-pro）进行原理图绘制与审查、PCB 布局布线、大电流铜皮与补锡开窗、飞线补强、封装丝印和位号、动态耐压间距、电路仿真与自动打开网页报告、旧工程续画/改版、ECO、封装替换、网表核对及 BOM、坐标、Gerber 打样前复核。也适用于只读检查相关导出文件。
+description: 三路电源、双板线束、USB-C 受电、浪涌、复位时序、调试器反灌、启动绑带、ADC 采样精度、PWM 同步采样、混叠、多通道首样、电源噪声、LDO 压差与射频干扰排查。用嘉立创 EDA 专业版（JLCEDA / EasyEDA Pro、lceda-pro / easyeda-pro）进行原理图绘制与审查、PCB 布局布线、大电流铜皮与补锡开窗、飞线补强、封装丝印和位号、动态耐压间距、电路仿真与自动打开网页报告、旧工程续画/改版、ECO、封装替换、网表核对及 BOM、坐标、Gerber 打样前复核。也适用于只读检查相关导出文件。
 metadata:
   short-description: 嘉立创 EDA 专业版 AI 画电路、改板、审图与制造文件复核
 ---
@@ -15,6 +15,11 @@ metadata:
 | --- | --- |
 | 首次提出新板或改版需求 | [立项与问答](references/intake-and-prompts.md)，多轮问答 → 助手展示完整提示词 → 用户明确确认后再执行 |
 | 安装、首次连接、断线、已有工程续画 | [连接与恢复](references/first-connect.md)，复用已确认信息，保留用户窗口 |
+| [三路电源与双板线束](references/multi-output.md) | 核算全部八种开关组合，按脚号比对电气触点与固定焊盘 [check_supply.py](scripts/check_supply.py) |
+| [调试器反向供电与启动绑带](references/debug-power.md) | 核对掉电端口电压和复位释放前后的绑带窗口 [check_debug.py](scripts/check_debug.py) |
+| [热插拔浪涌与复位](references/startup.md) | 分段检查软启动电流、限流上下界和供电稳定到复位释放的余量 [check_startup.py](scripts/check_startup.py) |
+| [USB-C 受电与边充边用](references/usb-c-sink.md) | 核对正反插、充电支路、公共段电流与压降 [check_limits.py](scripts/check_limits.py) |
+| Buck 纹波、PWM 同步采样、混叠或多通道首样异常 | 读[采样时序](references/sampling.md)，用 [check_sampling.py](scripts/check_sampling.py) 按通道算折叠频率、逐路查触发窗口与切换间隔，按前驱分组比较首样 |
 | ADC 采样精度、电源噪声与射频干扰 | 读[ADC 复核](references/adc-review.md)，用 [check_adc.py](scripts/check_adc.py) 检查采样建立与分组码值，区分读取失败、偏移和波动 |
 | 候选摆位与寻路、EMC、铜损温升、绝缘、差分偏斜或历史间距表 | 读[板级定量复核](references/board-review.md)，有可核验输入时运行 [board_review.py](scripts/board_review.py) |
 | 无线发射掉电、负载阶跃、LDO 压差、去耦绕行或电源波形 | 按[供电与去耦复核](references/rail-review.md)追踪实铜和回流，有同步数据时用 [check_rail.py](scripts/check_rail.py) 核算余量 |

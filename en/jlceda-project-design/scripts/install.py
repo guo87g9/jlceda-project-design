@@ -17,6 +17,10 @@ FILES = (
     "references/board-review.md", "scripts/board_review.py",
     "references/rail-review.md", "scripts/check_rail.py",
     "references/adc-review.md", "scripts/check_adc.py",
+    "references/sampling.md", "scripts/check_sampling.py",
+    "references/usb-c-sink.md", "references/startup.md", "scripts/check_startup.py",
+    "references/debug-power.md", "scripts/check_debug.py",
+    "references/multi-output.md", "scripts/check_supply.py",
     "scripts/selftest.py", "scripts/install.py", "SKILL.md",
 )
 

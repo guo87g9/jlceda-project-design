@@ -1,5 +1,7 @@
 # Electrical limits and layout evidence
 
+For separate control boards or parallel loads follow the [supply and cable checks](multi-output.md).
+
 Define the revision, assembly variant, operating states and scope. Record the physical pin or net pair, required limit with source and page, worst case, observed value, margin and disposition. Report coverage, exceptions and the worst location. Unknown inputs stay open.
 
 ## Schematic and interface review
@@ -9,6 +11,8 @@ Define the revision, assembly variant, operating states and scope. Record the ph
 3. For passive I²C pull-ups on a single supply segment, check SDA and SCL separately. Combine parallel resistors with tolerance and include board, cable, device and probe capacitance. Use the weakest guaranteed sink and available current for the minimum resistance. Use the maximum bus capacitance and permitted 30–70% rise time for the upper limit. Check leakage, thresholds and edges separately. Handle buffers, accelerators and translators with their own models.
 4. Inspect overview and detailed views. Trace cross-sheet labels and repeated channels to physical pins. Check scope, junctions and readability. Run [pin comparisons](exports.md) before and after cosmetic work. Match intended functional edits against observed changes, then read the PCB independently after ECO.
 5. For resets or transmit bursts follow the [rail guide](rail-review.md). For analog drift consult [ADC diagnostics](adc-review.md).
+
+Check [USB-C sinks](usb-c-sink.md), [inrush and reset](startup.md) and [debug backfeed](debug-power.md) for the relevant supply states.
 
 ### ESP32-S3 reset
 

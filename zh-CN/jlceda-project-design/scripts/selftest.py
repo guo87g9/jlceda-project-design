@@ -137,9 +137,153 @@ def check(work):
     expect("error" in compare(2, rows + "tx,OK,4096\n"), "拒绝越界码值")
 
 
+    def sample(rc, mode, *params):
+        return run(work, "check_sampling.py", rc, mode, *params)
+
+    def fold(rc, tone, band, stride="1"):
+        return sample(rc, "alias", "--tone-hz", tone, "--sample-hz", "60000", "--stride", stride,
+                      "--band-hz", band, "--harmonics", "2")["lines"]
+    r = fold(1, "100000", "0", "3")
+    expect(all(x["dc"] for x in r), "轮询降低单通道速率并折叠至直流")
+    r = fold(1, "29500", "1000")
+    expect(not r[0]["in_band"] and r[1]["observed_hz"] == 1000 and r[1]["in_band"], "谐波落在带宽边界")
+    r = fold(1, "30000", "0")
+    expect(r[0]["nyquist"] and not r[0]["aliased"] and r[1]["dc"], "区分奈奎斯特频率和直流")
+    r = sample(2, "alias", "--tone-hz", "3", "--sample-hz", "10", "--band-hz", "6", "--harmonics", "1")
+    expect("error" in r, "拒绝带宽超出奈奎斯特频率")
+
+    def windows(rc, phase, *extra):
+        return sample(rc, "window", "--period-ns", "10000", "--tick-ns", "50", "--edge-ns", "0", "0",
+                      "--rank-ns", "100", "500", "--before-ns", "100", "--after-ns", "300",
+                      "--jitter-ns", "50", "--phase-ns", phase, *extra)
+    sweep = ["--edge-ns", "4000", "6000", "--rank-ns", "900", "500"]
+    r = windows(1, "2800", *sweep)
+    expect(r["allowed_tick_ranges"] == [[6,48],[126,168]] and r["conflicts"][0]["rank"] == 2 and
+           r["conflicts"][0]["acquisition_ns"] == [3650,4250], "变化占空比下第二路采样冲突")
+    r = windows(0, "1350", *sweep)
+    expect(r["phase_clear"] and r["candidate"]["margin_ns"] == 1100, "最大化最小触发余量")
+    r = windows(1, "9250")
+    expect(not r["phase_clear"] and r["conflicts"][0]["exclusion_ns"] == [9900,10300], "排除跨周期接触边界")
+    r = windows(1, "0", "--edge-ns", "0", "9050")
+    expect(r["status"] == "NO_WINDOW" and not r["allowed_tick_ranges"], "识别无可用触发窗口")
+    r = sample(0, "window", "--period-ns", "1000/17", "--tick-ns", "100/17", "--edge-ns", "25", "25",
+               "--rank-ns", "0", "2", "--before-ns", "0", "--after-ns", "0", "--jitter-ns", "0")
+    expect(r["allowed_tick_ranges"] == [[0,3],[5,9]], "分数时钟及跨零可用区间")
+    expect("error" in windows(2, "301"), "拒绝无法实现的触发刻度")
+
+    def scan(rc, blocks):
+        data = "run,previous,channel,index,status,code\n"
+        for run_id, (prev, values) in enumerate(blocks, 1):
+            for index, val in enumerate(values, 1):
+                result = f"OK,{val}" if isinstance(val, int) else val + ","
+                data += f"{run_id},{prev},M,{index},{result}\n"
+        save("scan.csv", data, "utf-8-sig")
+        return sample(rc, "scan", "scan.csv", "--bits", "12", "--samples", "3",
+                      "--min-runs", "2", "--limit-codes", "3", "--tail-pp-codes", "2")
+    normal = [("H", [101,99,101]), ("H", [99,100,100])]
+    r = scan(0, normal)["groups"][0]
+    expect(r["mean_delta_codes"] == 0 and r["sigma_delta_codes"] == 1, "按轮次计算首样差和波动")
+    r = scan(1, [("H",[103,100,100]), ("L",[97,100,100])]*2)
+    expect([x["mean_delta_codes"] for x in r["groups"]] == [3,-3] and
+           all(x["at_or_over_limit"] == 2 for x in r["groups"]), "分离相反方向的首样偏差")
+    r = scan(1, normal + [("H",["TIMEOUT",104,105]), ("H",[101,"INVALID",100])])["groups"][0]
+    expect(r["timeouts"] == r["invalid"] == 1 and r["usable_runs"] == r["failed_runs"] == 2, "失败后不把重试当作首样")
+    r = scan(1, [("H",[0,100,100]), ("H",[105,98,101])])["groups"][0]
+    expect(r["endpoint_runs"] == r["unstable_runs"] == 1 and "mean_delta_codes" not in r, "隔离端点码与后段不稳定数据")
+    expect("error" in scan(2, normal + [("H",[100,101])]), "拒绝不完整轮次")
+    expect("error" in scan(2, [("H",[4096,100,100])]), "拒绝越界的扫描码值")
+
+    def cadence(rc, ready, *phases):
+        return sample(rc, "cadence", "--period-ns", "5000", "--jitter-ns", "40",
+                      "--ready-ns", ready, "--phases-ns", *phases)
+    r = cadence(1, "2600", "880", "3380")
+    expect(r["margin_ns"] == -180 and r["worst_transition_ns"] == [3380,880], "切换相位造成触发间隔不足")
+    expect(cadence(1, "2420", "3380", "880")["margin_ns"] == 0, "就绪时间临界")
+    expect(cadence(0, "2600", "3380")["margin_ns"] == 2320, "固定相位下的触发间隔")
+    expect("error" in cadence(2, "100", "5000"), "拒绝超周期相位")
+
+
+    supply = {"source":"Synthetic, common input after losses","vin_min_v":20,"start_max_v":19,"stop_max_v":17,
+     "common_a":1.4,"overhead_a":0.08,
+     "rails":[
+       {"id":"ADJ","out_v":12,"load_a":1.5,"efficiency":0.9,"input_a":1.2,"output_a":2},
+       {"id":"B","out_v":5,"load_a":1,"efficiency":0.9,"input_a":0.5,"output_a":1.5},
+       {"id":"C","out_v":3.3,"load_a":0.6,"efficiency":0.9,"input_a":0.3,"output_a":1}
+     ]}
+    harness = {"source":"Synthetic mating-face map","connectors":[
+      {"a":"J1","b":"P1","contacts":[["1","3","AUX"],["2","2","GND"],["3","1","GND"]],
+       "mounts_a":{"4":"GND"},"mounts_b":{"4":"GND"}}
+    ]}
+
+    def budget(rc, **change):
+        save("rails.json", dict(supply, **change))
+        return run(work, "check_supply.py", rc, "budget", "rails.json")
+    r = budget(1)
+    expect(len(r["cases"]) == 8 and r["cases"][-1]["status"] == "FAIL" and
+           sum(x["status"] == "PASS" for x in r["cases"]) == 7, "三路共用输入")
+    expect(budget(0, common_a=2)["status"] == "PASS", "全部开关组合有余量")
+    expect(budget(1, common_a=2, start_max_v=20)["status"] == "REVIEW", "临界启动")
+    expect(budget(1, start_max_v=21)["start_margin_v"] == "-1", "启动电压不足")
+    expect("error" in budget(2, rails=supply["rails"][:2]), "拒绝缺少支路")
+    save("a.csv", "ref,pin,net\nJ1,1,AUX\nJ1,2,GND\nJ1,3,GND\nJ1,4,GND\n")
+    save("map.json", harness)
+    def cable(rc, line):
+        save("b.csv", "ref,pin,net\nP1,1,GND\nP1,2,GND\nP1,4,GND\n" + line)
+        return run(work, "check_supply.py", rc, "harness", "map.json", "a.csv", "b.csv")
+    r = cable(0, "P1,3,AUX\n")
+    expect((r["contacts"], r["mounting_pads"], r["distinct_planned_nets"]) == (3,2,2), "区分固定焊盘")
+    expect(cable(1, "P1,3,GND\n")["differences"][0]["pin"] == "3", "识别线束错网")
+    expect(cable(1, "")["differences"][0]["actual"] is None, "识别缺脚")
+    expect("error" in cable(2, "P1,3,AUX\nP1,3,GND\n"), "拒绝重复触点")
+
+    save("sources.json", [{
+        "kind": "vbus",
+        "id": "VBUS",
+        "source": "Synthetic test",
+        "allowed_ma": 500,
+        "path_ma": 650,
+        "system_ma": 300,
+        "charger_ma": 210,
+        "other_ma": 10,
+        "reserve_ma": 20,
+        "source_min_mv": 4750,
+        "loop_mohm": 400,
+        "system_drop_mv": 280,
+        "system_min_mv": 4300,
+        "charger_drop_mv": 0,
+        "charger_min_mv": 4400
+    }, {
+        "kind": "inrush",
+        "id": "INRUSH",
+        "source": "Synthetic test",
+        "cap_max_uf": 47,
+        "from_mv": 500,
+        "to_mv": 4500,
+        "rise_min_us": 400,
+        "load_ma": 80,
+        "parallel_ma": 60,
+        "upstream_ma": 700,
+        "branch_ma": 650,
+        "ilim_min_ma": 520,
+        "ilim_max_ma": 680
+    }])
+    v, i = run(work, "check_limits.py", 1, "sources.json")
+    expect(v["margins"]["allowed_ma"] == "-40" and v["split_mv"] == "4534", "受电电流与压降")
+    expect(i["cap_avg_ma"] == "470" and i["margins"]["limited_upstream_ma"] == "-40", "浪涌与限流")
+    save("startup.csv", 'us,load_v,reset_n_v,vbus_v,pg_v\n0,0.2,0,4.9,0\n20,3.2,0,4.9,0\n40,3.3,0,4.9,3.2\n60,2.9,0,4.5,0\n80,3.2,0,4.9,3.2\n100,3.3,0,4.9,3.2\n120,3.3,0,4.9,3.2\n140,3.3,3.2,4.9,3.2\n160,3.3,3.2,4.9,3.2\n180,3.3,3.2,4.9,3.2\n')
+    r = run(work, "check_startup.py", 1, *['startup.csv', '--low', '3', '--high', '3.6', '--vil', '0.4', '--vih', '2', '--error', '0.01', '--setup-us', '50', '--time-error-us', '2', '--max-gap-us', '20', '--post-us', '30'])
+    expect(r["stable_start"]["us"] == "80" and r["setup_margin_us"] == "-12", "二次跌落后重新计时")
+    save("off.csv", 'us,vio_v,pin_v\n0,0.10,0.05\n10,0.05,3.30\n20,0.02,0.01\n')
+    r = run(work, "check_debug.py", 1, *['off', 'off.csv', '--rail-max-v', '0.2', '--delta-max-v', '2.5', '--pin-min-v', '-0.3', '--error-v', '0.01', '--max-gap-us', '10'])
+    expect(r["worst"]["pin_relative"]["margin_v"] == "-0.77", "掉电接收端")
+    save("boot.csv", 'us,vio_v,pin_v\n0,3.30,0.10\n10,3.30,0.12\n20,3.30,0.88\n30,3.30,0.12\n40,3.30,2.90\n')
+    r = run(work, "check_debug.py", 1, *['strap', 'boot.csv', '--early-us', '10', '--late-us', '15', '--setup-us', '0', '--hold-us', '15', '--skew-us', '0', '--level', 'low', '--threshold-v', '0.8', '--rail-min-v', '3.0', '--rail-max-v', '3.6', '--error-v', '0.01', '--max-gap-us', '10'])
+    expect(r["worst"]["strap"]["us"] == "20" and r["checked"] == 3, "绑带保持窗口")
+
+
 if __name__ == "__main__":
     if sys.version_info < (3, 9):
         sys.exit("请使用 Python 3.9 或更高版本。")
     with tempfile.TemporaryDirectory(prefix="eda test ") as folder:
         check(Path(folder))
-    print("离线自检通过 20/20。尚未检查编辑器连接。")
+    print("离线自检通过 54/54。尚未检查编辑器连接。")

@@ -2,6 +2,8 @@
 
 Record the part, board revision, signal span, unit and channel, attenuation, resolution, acquisition window, trigger, scan order, reference source, software version, bandwidth and error limits. Distinguish absolute accuracy, repeatability, missing data and response time. Give a measurement plan when no bench data exists.
 
+For switching ripple, PWM phase or channel transitions, check [sampling timing](sampling.md), actual per-channel rates, each acquisition and silicon errata before interpreting group statistics.
+
 ## Triage at a fixed input
 
 | Observation | Controlled test | What to inspect |

@@ -11,6 +11,8 @@ Use Codex, Claude Code or another local AI assistant to plan a circuit, check a 
 
 ## Install
 
+For the [latest main snapshot](https://github.com/guo87g9/jlceda-project-design/archive/refs/heads/main.zip), unzip and select a language folder. The individual ZIPs above track the latest tagged release.
+
 Choose one edition. Unzip the package and open the `jlceda-project-design` directory containing `SKILL.md`. If you cloned this repository, use `en/jlceda-project-design` or `zh-CN/jlceda-project-design`. Both editions share the same skill ID.
 
 | Client | Install with Python 3.9+ | Invoke in a new conversation |
@@ -29,6 +31,11 @@ Use `py -3` on Windows or `python3` on macOS/Linux if needed. Add `--dry-run` to
 | [New design or revision](en/jlceda-project-design/references/intake-and-prompts.md) | Clarify requirements in rounds and present the design brief for approval. |
 | [Schematics](en/jlceda-project-design/references/schematic.md) | Map design intent and vendor pin tables to symbols, footprints and nets. |
 | [PCB and fabrication](en/jlceda-project-design/references/pcb.md) | Plan reference planes and short loops. Inspect parallel copper, vias, Kelvin sensing, solder windows and markings. |
+| [Three-output supplies and harnesses](en/jlceda-project-design/references/multi-output.md) | Check all eight load combinations and verify cable contacts separately from mounting pads. |
+| [Debug backfeed and boot straps](en/jlceda-project-design/references/debug-power.md) | Check receiver pin stress when unpowered and strap margins across reset release. |
+| [Hot-plug and reset](en/jlceda-project-design/references/startup.md) | Check inrush, limiting and supply stability before reset release. |
+| [USB-C sinks and charging](en/jlceda-project-design/references/usb-c-sink.md) | Trace reversible contacts, charger branches and shared current and voltage budgets. |
+| [PWM sampling](en/jlceda-project-design/references/sampling.md) | Screen ripple aliases, trigger windows, phase changes and first readings by preceding channel. |
 | [ADC and RF interference](en/jlceda-project-design/references/adc-review.md) | Screen acquisition time and compare quiet, matched-load and TX readings with separate timeout counts. |
 | [Supply waveforms](en/jlceda-project-design/references/rail-review.md) | Locate the worst input and load margins in simultaneous rail captures. |
 | [Electrical limits](en/jlceda-project-design/references/electrical-review.md) and [board review](en/jlceda-project-design/references/board-review.md) | Check logic, I²C pull-ups, minimum dimensions, candidate paths, resistive loss and differential skew. |

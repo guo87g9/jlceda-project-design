@@ -1,5 +1,7 @@
 # Schematic design and review
 
+For separate control boards or parallel loads follow the [supply and cable checks](multi-output.md).
+
 ## Establish intent
 
 For a new design start with a block diagram and power tree. Record direction, levels, power source, return path, protection and behavior when unpowered for every interface. Consult the exact vendor part number, suffix, package and evaluation board. Record the revision, page, figure and applicable conditions. Distinguish typical values, absolute limits, simulator defaults and guaranteed operation.
@@ -19,8 +21,8 @@ Build a pin table for critical parts. Check each instance even when it shares a 
 | Block | Before drawing |
 | --- | --- |
 | Conversion, charging and protection | Input extremes, transients, rail budgets, assumed efficiency, dropout or duty range, startup, shutdown and fault paths. Distinguish peak and continuous loads. Check inductor saturation and heating, losses, DC bias and effective capacitance, ripple, feedback tolerance, limiting and compensation. |
-| MCU, SoC and radio | Every supply and ground pin, reset and boot straps, programming, clock and load, multiplexing conflicts, debug and antenna keepouts. Check GPIO at startup and back-powering. |
-| Connectors, USB and buses | Verify every contact, direction and return against the actual protocol and role. Trace both reversible orientations. Check parallel pulls, domains, enables, termination and current through protection devices. |
+| MCU, SoC and radio | Every supply and ground pin, reset and boot straps, programming, clock and load, multiplexing conflicts, debug and antenna keepouts. Check [straps and backfeed](debug-power.md). |
+| Connectors, USB and buses | Verify every contact, direction and return against the actual protocol and role. Trace both reversible orientations per the [USB-C sink guide](usb-c-sink.md). Check parallel pulls, domains, enables, termination and current through protection devices. |
 | Sensing and analog | Signal and common-mode range, gain and offset, reference, filter, acquisition time and protection. Trace both inputs to the physical measurement points; identify shared load current. |
 | Isolation and multiple domains | Draw boundaries and every crossing. Look for unintended debugger, shield, ground symbol and mounting connections. Identify applicable conditions for insulation, creepage and clearance and flag missing data. |
 
