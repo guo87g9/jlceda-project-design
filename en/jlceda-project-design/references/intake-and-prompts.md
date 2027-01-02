@@ -1,5 +1,7 @@
 # Requirements and design approval
 
+Before selection or revision follow [sourcing and budget controls](bom-budget.md). Prefer inexpensive high-volume parts in stock. Compare each revision with the original budget, approved limit and previous total. Never raise a limit or implement an overrun without explicit user approval.
+
 Apply this workflow to a new design or a new revision brief. Read the material the user already supplied. Retain agreed answers. A continuation within scope, a read-only review or a parts check does not restart intake.
 
 ## Ask in rounds and show the prompt

@@ -1,5 +1,7 @@
 # Schematic design and review
 
+Before selection or revision follow [sourcing and budget controls](bom-budget.md). Prefer inexpensive high-volume parts in stock. Compare each revision with the original budget, approved limit and previous total. Never raise a limit or implement an overrun without explicit user approval.
+
 For separate control boards or parallel loads follow the [supply and cable checks](multi-output.md).
 
 ## Establish intent
