@@ -1,11 +1,13 @@
 ---
 name: jlceda-project-design
-description: 元器件低成本选型、库存替代、跨版本 BOM 预算控制、三路电源、双板线束、USB-C 受电、浪涌、复位时序、调试器反灌、启动绑带、ADC 采样精度、PWM 同步采样、混叠、多通道首样、电源噪声、LDO 压差与射频干扰排查。用嘉立创 EDA 专业版（JLCEDA / EasyEDA Pro、lceda-pro / easyeda-pro）进行原理图绘制与审查、PCB 布局布线、大电流铜皮与补锡开窗、飞线补强、封装丝印和位号、动态耐压间距、电路仿真与自动打开网页报告、旧工程续画/改版、ECO、封装替换、网表核对及 BOM、坐标、Gerber 打样前复核。也适用于只读检查相关导出文件。
+description: 原理图自动生成与排版、PCB 自动布局布线、BGA 扇出、高速差分草图。元器件低成本选型、库存替代、跨版本 BOM 预算控制、三路电源、双板线束、USB-C 受电、浪涌、复位时序、调试器反灌、启动绑带、ADC 采样精度、PWM 同步采样、混叠、多通道首样、电源噪声、LDO 压差与射频干扰排查。用嘉立创 EDA 专业版（JLCEDA / EasyEDA Pro、lceda-pro / easyeda-pro）进行原理图绘制与审查、PCB 布局布线、大电流铜皮与补锡开窗、飞线补强、封装丝印和位号、动态耐压间距、电路仿真与自动打开网页报告、旧工程续画/改版、ECO、封装替换、网表核对及 BOM、坐标、Gerber 打样前复核。也适用于只读检查相关导出文件。
 metadata:
   short-description: 嘉立创 EDA 专业版 AI 画电路、改板、审图与制造文件复核
 ---
 
 # 嘉立创 EDA 专业版电路设计 · 简体中文版
+
+原理图自动生成与排版、PCB 自动布局与布线、BGA 扇出、高速差分候选先读[模块草图](references/draft.md)，按[工程案例](references/cases.md)选检查项，改图后执行[一致性检查](references/relayout.md)。输出仅为候选，禁止未经复核直接写入。
 
 每次选型、续画、换料或 ECO 前执行[选型与预算管控](references/bom-budget.md)。通用件优先量大常备低价料，核实际库存及采购总价。每轮对比原始、获批、上版和本版金额。用户未明确同意新上限，禁止自行提额或落地超支改版。
 

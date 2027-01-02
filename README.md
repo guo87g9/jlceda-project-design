@@ -2,7 +2,118 @@
 
 **简体中文** · [English](README.en.md) · [版本发布](https://github.com/guo87g9/jlceda-project-design/releases) · [MIT](LICENSE)
 
-让 Codex、Claude Code 等能使用本地技能的 AI 助手参与电路设计：从确认需求、核对原理图引脚到检查多层 PCB 的真实铜皮、回流和制造文件。可以只检查导出文件，也可以在已连接的专业版桌面客户端中操作工程。
+**第一次画板，可以先跑通一盏 LED。已有工程，可以从检查电源路径、网表或成本开始。**
+
+[下载含新示例的源码 ZIP](https://github.com/guo87g9/jlceda-project-design/archive/refs/heads/main.zip) · [从零上手](zh-CN/jlceda-project-design/references/draft.md) · [五块板的工程记录](zh-CN/jlceda-project-design/references/cases.md) · [安装教程](zh-CN/jlceda-project-design/START-HERE.md)
+
+![BB90 三路电源功率板与信号板](docs/boards.png)
+
+## 先画一个小电路
+
+解压源码，打开 zh-CN 下的 jlceda-project-design 文件夹，在地址栏输入 powershell 并回车。使用 Python 3.9+，找不到 python 时可试 py -3。前两步无需嘉立创客户端。
+
+~~~sh
+python -B scripts/test_draft.py
+python -B scripts/draft.py examples/schematic.json
+~~~
+
+看到 OK，再看第二条输出。J1 供电，R1 限流，D1 发光。核对 6 个端点、3 条导线和 geometry_ok。输出为坐标与网络草稿。接入桌面编辑器后还需要选真实器件和封装。
+
+## 从需求到拿到第一块板
+
+| 步骤 | 你给什么或要做什么 | 应拿到的结果 |
+|---|---|---|
+| 01 明确需求 | 说出输入电压、要带的负载、接口、尺寸、数量、总预算 | 规格表和缺失信息，确认后再画 |
+| 02 拆分电路 | 画出供电、控制、测量和保护的关系 | 系统框图、功耗表、接口方向 |
+| 03 选料核价 | 核查原厂资料、可买数量、小批价格和替代料 | [物料清单 BOM 与原始预算](zh-CN/jlceda-project-design/references/bom-budget.md)，未批准不涨预算 |
+| 04 连接工程 | 打开专业版工程，运行 lceda-pro doctor，确认项目、板和页 | [连接检查与备份](zh-CN/jlceda-project-design/references/first-connect.md) |
+| 05 生成原理图 | 先画一小组，核对每个脚号和网络再复制 | [单页连线](zh-CN/jlceda-project-design/references/schematic.md)、电气规则检查、修改前后差异 |
+| 06 同步到 PCB | 预览工程变更 ECO，核对新增、删除和换封装 | 正确的焊盘与待连接网络 |
+| 07 选择层数与摆位 | 先固定接口和安装孔，再放保护、电源、去耦和信号 | [板框、叠层、禁布区与摆位](zh-CN/jlceda-project-design/references/pcb.md) |
+| 08 布线与铺铜 | 先看供电回路，再处理敏感信号和普通连线 | [候选路径与回流检查](zh-CN/jlceda-project-design/references/board-review.md)，重新铺铜 |
+| 09 复核设计 | 看设计规则检查 DRC、未连接飞线、实铜、孔距和极性 | 问题清单、修改后回读，未解决项单列 |
+| 10 打样准备 | 对比 Gerber 制造图、物料表、贴片坐标 | [制造文件检查](zh-CN/jlceda-project-design/references/exports.md)和最终报价 |
+| 11 上电验证 | 确认极性、短路与限流，按安全条件逐路测试 | 电压、纹波、温升和采样记录，记录下次修改依据 |
+
+### 六项绘图能力怎么试
+
+把第二条命令的文件名替换为下表中的示例。每项只生成局部候选，实际工程写入需要编辑器连接、坐标转换和复核。
+
+| 能力 | 输入示例 | 重点看什么 |
+|---|---|---|
+| 原理图生成 | [LED 模块](zh-CN/jlceda-project-design/examples/schematic.json) | 从给定引脚和网络生成正交连线 |
+| 原理图排版 | [同一模块](zh-CN/jlceda-project-design/examples/schematic.json) | 改动 near 再运行，看符号位置与连线如何变化 |
+| PCB 布局 | [去耦摆位](zh-CN/jlceda-project-design/examples/place.json) | 锁定 U1，给 C1、C2 找不重叠的位置 |
+| PCB 布线 | [障碍绕行](zh-CN/jlceda-project-design/examples/route.json) | 单层网格寻路，封死通道后应失败 |
+| BGA 扇出 | [球阵列](zh-CN/jlceda-project-design/examples/bga.json) | 四象限引出与过孔冲突预检 |
+| 高速差分 | [一对信号](zh-CN/jlceda-project-design/examples/pair.json) | 生成两条等长折线，实际阻抗和时序另算 |
+
+## 工程展示 · 点击每层放大
+
+以下来自已有工程快照。按物理叠层从顶向下排列，底面未镜像。青色显示走线和铜区，金色为简化焊盘，灰色为过孔。图形按工程数据重绘，异形焊盘、弧线、热焊盘和孔可能简化，省略丝印、阻焊等非铜图层。仅供浏览。案例不代表新脚本自动完成整板，也不代表实板测试通过。
+
+### BB90 三路实验电源 · 六层功率板
+
+253 个组件记录。从输入保护追到三路输出，逐项检查八种开关组合、功率回流和采样分支。先对比 L1 和 L6，再在中间四层跟踪同一个过孔。
+
+L1 TOP | L2 IN1 | L3 IN2
+:---: | :---: | :---:
+<a href="docs/power-1.png"><img src="docs/power-1.png" width="300" alt="power L1 TOP"></a> | <a href="docs/power-2.png"><img src="docs/power-2.png" width="300" alt="power L2 IN1"></a> | <a href="docs/power-3.png"><img src="docs/power-3.png" width="300" alt="power L3 IN2"></a>
+
+L4 IN3 | L5 IN4 | L6 BOTTOM
+:---: | :---: | :---:
+<a href="docs/power-4.png"><img src="docs/power-4.png" width="300" alt="power L4 IN3"></a> | <a href="docs/power-5.png"><img src="docs/power-5.png" width="300" alt="power L5 IN4"></a> | <a href="docs/power-6.png"><img src="docs/power-6.png" width="300" alt="power L6 BOTTOM"></a>
+
+### BB90 三路实验电源 · 双层信号板
+
+80 个组件记录。对照上下层检查控制接口、去耦、ADC 参考和回流。
+
+L1 TOP | L2 BOTTOM
+:---: | :---:
+<a href="docs/signal-1.png"><img src="docs/signal-1.png" width="400" alt="signal L1 TOP"></a> | <a href="docs/signal-2.png"><img src="docs/signal-2.png" width="400" alt="signal L2 BOTTOM"></a>
+
+### WS63 最小系统板 · 双层
+
+48 个组件记录。对照两面检查天线禁布、USB 和供电路径。
+
+L1 TOP | L2 BOTTOM
+:---: | :---:
+<a href="docs/ws63-1.png"><img src="docs/ws63-1.png" width="180" alt="ws63 L1 TOP"></a> | <a href="docs/ws63-2.png"><img src="docs/ws63-2.png" width="180" alt="ws63 L2 BOTTOM"></a>
+
+### 无刷电机驱动 · 四层
+
+34 个组件记录。对照母线、桥臂和采样回路，区分功率铜和控制线。
+
+L1 TOP | L2 IN1
+:---: | :---:
+<a href="docs/bldc-1.png"><img src="docs/bldc-1.png" width="360" alt="bldc L1 TOP"></a> | <a href="docs/bldc-2.png"><img src="docs/bldc-2.png" width="360" alt="bldc L2 IN1"></a>
+
+L3 IN2 | L4 BOTTOM
+:---: | :---:
+<a href="docs/bldc-3.png"><img src="docs/bldc-3.png" width="360" alt="bldc L3 IN2"></a> | <a href="docs/bldc-4.png"><img src="docs/bldc-4.png" width="360" alt="bldc L4 BOTTOM"></a>
+
+### Buck200W · 持续优化记录
+
+从 RevD 主路与孔距复核到 K20 实铜近邻、限流与成本审核。[查看改版依据](zh-CN/jlceda-project-design/references/cases.md)。
+
+<img src="docs/buck-1.png" width="260" alt="Buck200W RevD">
+
+<details><summary>展开六层版图</summary>
+
+L1 TOP | L2 IN1 | L3 IN2
+:---: | :---: | :---:
+<a href="docs/buck-1.png"><img src="docs/buck-1.png" width="250" alt="buck L1 TOP"></a> | <a href="docs/buck-2.png"><img src="docs/buck-2.png" width="250" alt="buck L2 IN1"></a> | <a href="docs/buck-3.png"><img src="docs/buck-3.png" width="250" alt="buck L3 IN2"></a>
+
+L4 IN3 | L5 IN4 | L6 BOTTOM
+:---: | :---: | :---:
+<a href="docs/buck-4.png"><img src="docs/buck-4.png" width="250" alt="buck L4 IN3"></a> | <a href="docs/buck-5.png"><img src="docs/buck-5.png" width="250" alt="buck L5 IN4"></a> | <a href="docs/buck-6.png"><img src="docs/buck-6.png" width="250" alt="buck L6 BOTTOM"></a>
+
+
+</details>
+
+## 安装与工具目录
+
+本次新功能请下载 main 源码。下方独立 ZIP 为历史发布渠道，内容可能较旧。
 
 | 语言 | 独立下载 | 安装与使用 | 技能入口 |
 | --- | --- | --- | --- |

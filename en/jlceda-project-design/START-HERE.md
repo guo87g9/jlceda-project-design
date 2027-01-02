@@ -1,5 +1,7 @@
 # Getting started with the English edition
 
+For automatic schematic generation and arrangement, PCB placement and routing, BGA escape or differential pairs, follow [module drafts](references/draft.md). Use [case studies](references/cases.md) for review and [revision checks](references/relayout.md) after drawing edits. Treat all generated geometry as proposals.
+
 This package teaches a local AI assistant to plan and review schematics, route boards, reconcile revisions and prepare engineering handoffs. It includes small offline tools. The EDA client, libraries, credentials, project files and simulation models are supplied separately. The English and Simplified Chinese editions share one skill name. Install one edition at a time.
 
 ## 1. Install

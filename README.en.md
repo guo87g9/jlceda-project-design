@@ -2,7 +2,103 @@
 
 [简体中文](README.md) · **English** · [Releases](https://github.com/guo87g9/jlceda-project-design/releases) · [MIT](LICENSE)
 
-Use Codex, Claude Code or another local AI assistant to plan a circuit, check a schematic pin by pin, inspect actual copper and return paths on a multilayer PCB, and reconcile manufacturing files. Review exports offline or work with a connected Pro desktop editor.
+**Start with an LED or audit an existing board.**
+
+[Get current source and examples](https://github.com/guo87g9/jlceda-project-design/archive/refs/heads/main.zip) · [First circuit](en/jlceda-project-design/references/draft.md) · [Five case studies](en/jlceda-project-design/references/cases.md) · [Install](en/jlceda-project-design/START-HERE.md)
+
+![BB90 power and signal boards](docs/boards.png)
+
+## First run
+
+Open en/jlceda-project-design in a terminal with Python 3.9+. No editor needed.
+
+~~~sh
+python -B scripts/test_draft.py
+python -B scripts/draft.py examples/schematic.json
+~~~
+
+Expect OK and then six terminals and three wires. Review J1 supply, R1 current limit and D1 polarity. Use [these examples](en/jlceda-project-design/references/draft.md) to generate and arrange a schematic, place parts, route around obstacles, escape BGA pads and draft differential tracks. These are module candidates only.
+
+## Design sequence
+
+1. Agree on input, load, size, quantity and budget.
+2. Map power, control, protection and sensing.
+3. Confirm datasheets, stock, substitutes and total batch cost.
+4. Check the editor connection, project identity and backup.
+5. Generate one module, check pin nets and electrical limits.
+6. Preview ECO and reconcile the footprints.
+7. Choose the stack, fix connectors and place power loops and decoupling.
+8. Route sensitive paths and repour copper.
+9. Verify DRC, unrouted nets and actual connectivity.
+10. Reconcile Gerber, BOM and placement exports.
+11. Record safe bring-up, thermal and waveform measurements before revising.
+
+## Board gallery
+
+Click each physical layer to enlarge. All views look down from the top. Turquoise indicates traces and copper, gold simplified pads and gray vias. Reconstructed previews omit non-copper layers and approximate shapes, holes and thermals. Existing projects demonstrate review scope. They do not certify fabrication, bench results or end-to-end autorouting.
+
+### BB90 three-output supply · six-layer power board
+
+253 component records. Trace shared input paths and all eight output combinations.
+
+L1 TOP | L2 IN1 | L3 IN2
+:---: | :---: | :---:
+<a href="docs/power-1.png"><img src="docs/power-1.png" width="300" alt="power L1 TOP"></a> | <a href="docs/power-2.png"><img src="docs/power-2.png" width="300" alt="power L2 IN1"></a> | <a href="docs/power-3.png"><img src="docs/power-3.png" width="300" alt="power L3 IN2"></a>
+
+L4 IN3 | L5 IN4 | L6 BOTTOM
+:---: | :---: | :---:
+<a href="docs/power-4.png"><img src="docs/power-4.png" width="300" alt="power L4 IN3"></a> | <a href="docs/power-5.png"><img src="docs/power-5.png" width="300" alt="power L5 IN4"></a> | <a href="docs/power-6.png"><img src="docs/power-6.png" width="300" alt="power L6 BOTTOM"></a>
+
+### BB90 · two-layer signal board
+
+80 component records. Check connectors, decoupling and ADC return.
+
+L1 TOP | L2 BOTTOM
+:---: | :---:
+<a href="docs/signal-1.png"><img src="docs/signal-1.png" width="400" alt="signal L1 TOP"></a> | <a href="docs/signal-2.png"><img src="docs/signal-2.png" width="400" alt="signal L2 BOTTOM"></a>
+
+### WS63 · two layers
+
+48 component records. Review antenna keepouts, USB and supply paths.
+
+L1 TOP | L2 BOTTOM
+:---: | :---:
+<a href="docs/ws63-1.png"><img src="docs/ws63-1.png" width="180" alt="ws63 L1 TOP"></a> | <a href="docs/ws63-2.png"><img src="docs/ws63-2.png" width="180" alt="ws63 L2 BOTTOM"></a>
+
+### BLDC drive · four layers
+
+34 component records. Inspect the DC bus, switching loops and sensing.
+
+L1 TOP | L2 IN1
+:---: | :---:
+<a href="docs/bldc-1.png"><img src="docs/bldc-1.png" width="360" alt="bldc L1 TOP"></a> | <a href="docs/bldc-2.png"><img src="docs/bldc-2.png" width="360" alt="bldc L2 IN1"></a>
+
+L3 IN2 | L4 BOTTOM
+:---: | :---:
+<a href="docs/bldc-3.png"><img src="docs/bldc-3.png" width="360" alt="bldc L3 IN2"></a> | <a href="docs/bldc-4.png"><img src="docs/bldc-4.png" width="360" alt="bldc L4 BOTTOM"></a>
+
+### Buck200W · revision history
+
+[Review notes](en/jlceda-project-design/references/cases.md) from RevD path and drill checks to K20 current limiting and cost review.
+
+<img src="docs/buck-1.png" width="260" alt="Buck200W RevD">
+
+<details><summary>Show all six layers</summary>
+
+L1 TOP | L2 IN1 | L3 IN2
+:---: | :---: | :---:
+<a href="docs/buck-1.png"><img src="docs/buck-1.png" width="250" alt="buck L1 TOP"></a> | <a href="docs/buck-2.png"><img src="docs/buck-2.png" width="250" alt="buck L2 IN1"></a> | <a href="docs/buck-3.png"><img src="docs/buck-3.png" width="250" alt="buck L3 IN2"></a>
+
+L4 IN3 | L5 IN4 | L6 BOTTOM
+:---: | :---: | :---:
+<a href="docs/buck-4.png"><img src="docs/buck-4.png" width="250" alt="buck L4 IN3"></a> | <a href="docs/buck-5.png"><img src="docs/buck-5.png" width="250" alt="buck L5 IN4"></a> | <a href="docs/buck-6.png"><img src="docs/buck-6.png" width="250" alt="buck L6 BOTTOM"></a>
+
+
+</details>
+
+## Installation and tools
+
+Use main for these examples. Release archives below may lag behind.
 
 | Language | Download | Setup | Skill entry |
 | --- | --- | --- | --- |

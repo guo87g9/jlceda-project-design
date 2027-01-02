@@ -8,6 +8,20 @@ NAME = "jlceda-project-design"
 ROOT = Path(__file__).resolve().parent.parent
 # Copy only the published files. Write SKILL.md last so incomplete copies stay inactive.
 FILES = (
+    "scripts/draft.py",
+    "references/draft.md",
+    "references/cases.md",
+    "scripts/check_relayout.py",
+    "references/relayout.md",
+    "scripts/test_draft.py",
+    "examples/schematic.json",
+    "examples/place.json",
+    "examples/route.json",
+    "examples/bga.json",
+    "examples/pair.json",
+    "scripts/check_bom_budget.py",
+    "references/bom-budget.md",
+
     "LICENSE", "START-HERE.md", "agents/openai.yaml", "references/first-connect.md",
     "references/intake-and-prompts.md", "references/schematic.md", "references/pcb.md",
     "references/exports.md", "scripts/check_exports.py", "scripts/check_wires.py",

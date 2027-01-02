@@ -1,11 +1,13 @@
 ---
 name: jlceda-project-design
-description: Low-cost sourcing, stock checks and BOM budget control. Review three-output supplies, board-to-board cables, USB-C sinks, inrush, reset, debug backfeed and boot straps. Diagnose ADC acquisition, PWM sampling, aliasing, first readings after switching channels, supply noise, LDO headroom and RF interference. Design and review schematics, PCBs and manufacturing exports in JLCEDA or EasyEDA Pro using lceda-pro or easyeda-pro. Use for first connection, project revisions, ECOs, footprint changes, power routing, ground planes, clearance, solder reinforcement, silkscreen, circuit simulation, or offline netlist, BOM, placement and Gerber review.
+description: BGA fanout, differential routing and automatic module drafting. Low-cost sourcing, stock checks and BOM budget control. Review three-output supplies, board-to-board cables, USB-C sinks, inrush, reset, debug backfeed and boot straps. Diagnose ADC acquisition, PWM sampling, aliasing, first readings after switching channels, supply noise, LDO headroom and RF interference. Design and review schematics, PCBs and manufacturing exports in JLCEDA or EasyEDA Pro using lceda-pro or easyeda-pro. Use for first connection, project revisions, ECOs, footprint changes, power routing, ground planes, clearance, solder reinforcement, silkscreen, circuit simulation, or offline netlist, BOM, placement and Gerber review.
 metadata:
   short-description: EasyEDA Pro and JLCEDA schematic design, PCB layout and review
 ---
 
 # JLCEDA and EasyEDA Pro circuit design
+
+For automatic schematic generation and arrangement, PCB placement and routing, BGA escape or differential pairs, follow [module drafts](references/draft.md). Use [case studies](references/cases.md) for review and [revision checks](references/relayout.md) after drawing edits. Treat all generated geometry as proposals.
 
 Before selection or revision follow [sourcing and budget controls](references/bom-budget.md). Prefer inexpensive high-volume parts in stock. Compare each revision with the original budget, approved limit and previous total. Never raise a limit or implement an overrun without explicit user approval.
 
