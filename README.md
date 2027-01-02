@@ -1,12 +1,151 @@
 # 嘉立创 EDA / EasyEDA Pro 电路设计技能
 
-**简体中文** · [English](README.en.md) · [版本发布](https://github.com/guo87g9/jlceda-project-design/releases) · [MIT](LICENSE)
+**简体中文** · [English](README.en.md) · [版本发布](https://github.com/Namouhu/jlceda-project-design/releases) · [MIT](LICENSE)
 
 **第一次画板，可以先跑通一盏 LED。已有工程，可以从检查电源路径、网表或成本开始。**
 
-[下载含新示例的源码 ZIP](https://github.com/guo87g9/jlceda-project-design/archive/refs/heads/main.zip) · [从零上手](zh-CN/jlceda-project-design/references/draft.md) · [五块板的工程记录](zh-CN/jlceda-project-design/references/cases.md) · [安装教程](zh-CN/jlceda-project-design/START-HERE.md)
+[下载含新示例的源码 ZIP](https://github.com/Namouhu/jlceda-project-design/archive/refs/heads/main.zip) · [从零上手](zh-CN/jlceda-project-design/references/draft.md) · [五块板的工程记录](zh-CN/jlceda-project-design/references/cases.md) · [安装教程](zh-CN/jlceda-project-design/START-HERE.md)
 
-![BB90 三路电源功率板与信号板](docs/boards.png)
+## 先问清楚，再动手画板
+
+**分轮提问 → 助手写完整设计提示词 → 展示预算明细 → 用户确认范围与费用 → 开始设计**
+
+只知道大致用途也能开始。先告诉助手你想做什么，接下来的问题由它根据你的回答逐步提出。每轮只问少量关键问题，已给过的数据直接沿用。
+
+| 先聊什么 | 例如 | 得到什么 |
+|---|---|---|
+| 用途和边界 | 给谁供电？同时带几路负载？最高输入是多少？ | 工作范围、最坏工况、必须保护的对象 |
+| 数量与费用 | 做几套？预算含不含打板、贴装和运费？ | 原始上限、费用范围、各模块分配 |
+| 技术与结构 | 哪些接口不能动？是否手焊？精度和外壳有什么限制？ | 候选器件、板框、层数及取舍 |
+| 如何验收 | 有哪些仪器？本轮交付到哪一步？ | 测试点、合格依据与停止点 |
+
+**[查看一份完整的设计提示词和逐项预算](zh-CN/jlceda-project-design/references/design-brief.md)** · [选型与预算规则](zh-CN/jlceda-project-design/references/bom-budget.md)
+
+五套双通道采集板的教学算例，人民币，以下均为假设价格。
+
+| MCU | 稳压保护 | 两路前端 | 接口阻容 | 裸板 | 运费 | 整批预估 | 每套 | 原始上限 | 余量 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 40 | 15 | 20 | 20 | 20 | 10 | **125** | **25** | **150** | **25** |
+
+每次改版都保留最早预算，列出上版金额、本版金额和差额。缺少报价的器件单列。**同意技术方案不会自动提高预算。**
+
+> 可以直接这样说：我想做一块采集板，第一次画 PCB。请先分几轮问我需要做什么，再帮我写出整份设计提示词，列出关键参数、成本、替代料和测试方案。等我确认后再开始画。
+
+## 从提出需求到实测改进
+
+~~~mermaid
+flowchart TD
+ A[分轮确认用户需求] --> B[系统架构设计] --> C[电气参数与边界估算]
+ C --> D[元器件选型与预算控制] --> E[展示完整提示词和预算]
+ E --> F{用户确认}
+ F -->|调整| A
+ F -->|确认| G[详细计算与原理图绘制] --> H[电气与网表检查]
+ H --> I[PCB 布局布线] --> J[制造文件复核]
+ J --> K[实物焊接与限流上电] --> L[采集实际测试数据]
+ L --> M[故障分析与设计改进] --> N[记录经验和复测条件]
+ N -.下一版.-> A
+~~~
+
+焊接、上电和测量由操作人员完成。助手可准备步骤、分析提供的数据并整理改版记录。确认前只做需求澄清和必要的只读资料核对，估算采用已提供的资料。
+
+## 功能清单
+
+点击展开。**脚本**需要提供相应输入，**复核**由助手结合数据手册、实际工程和测量证据完成。**候选**需要在编辑器复查后才能用于设计。
+
+<details>
+<summary><b>01　原理图设计与改版</b> · 从接口定义到网表一致性</summary>
+
+| 环节 | 已有功能 | 入口 |
+|---|---|---|
+| 需求梳理 | 多轮问答、规格归纳、系统架构与模块划分、确认执行范围 | [复核](zh-CN/jlceda-project-design/references/intake-and-prompts.md) |
+| 逐脚设计 | 查原厂资料、核对型号、封装、脚序、供电、未用脚与接口方向 | [复核](zh-CN/jlceda-project-design/references/schematic.md) |
+| 模块绘制 | 根据指定引脚和网络生成单页连接，计算位置与正交走线 | [候选](zh-CN/jlceda-project-design/references/draft.md) |
+| 连线预检 | 检查连线端点、接点、交叉和分离网络组 | [脚本](zh-CN/jlceda-project-design/scripts/check_wires.py) |
+| 改版审查 | 按脚核对断接、错接、误并、物料、封装与不贴装状态，复查对齐与可读性 | [脚本与复核](zh-CN/jlceda-project-design/references/relayout.md) |
+| 同步 | 预览 ECO、确认变更对象，保存后重新读取，续画旧工程 | [复核](zh-CN/jlceda-project-design/references/first-connect.md) |
+
+</details>
+
+<details>
+<summary><b>02　PCB 布局与布线</b> · 层数、回流、温升与制造间距</summary>
+
+| 环节 | 已有功能 | 入口 |
+|---|---|---|
+| 叠层与布局 | 比较双层、四层、六层的电流、散热、EMI 与密度要求，规划电源、完整地与功能分区 | [复核](zh-CN/jlceda-project-design/references/pcb.md) |
+| 摆位和寻路 | 比较候选摆位、路径长度、过孔代价、回流条件，筛选单层绕障候选 | [脚本](zh-CN/jlceda-project-design/scripts/board_review.py) |
+| 密集封装与差分 | BGA 四象限引出、过孔碰撞筛查、双线折线草稿，另核参考平面与偏斜 | [候选](zh-CN/jlceda-project-design/references/draft.md) |
+| 安全间距 | 分开检查空气间隙、爬电距离、实际规则与给定阈值 | [脚本与复核](zh-CN/jlceda-project-design/references/board-review.md) |
+| 大电流 | 铜损与温升估算、最窄铜颈、并联铜层分流、接地与散热过孔、补锡开窗及导线补强 | [复核](zh-CN/jlceda-project-design/references/pcb.md) |
+| 晶振与板面 | 晶振起振条件、引线与包地适用性，丝印方向、极性、位号和装配视图 | [复核](zh-CN/jlceda-project-design/references/crystal.md) |
+
+</details>
+
+<details>
+<summary><b>03　电源设计</b> · 多路供电、浪涌、热回路与复位</summary>
+
+| 环节 | 已有功能 | 入口 |
+|---|---|---|
+| 开关电源 | 按 Buck、Boost 或升降压实际拓扑核查电流通路、去耦、开关节点、反馈与 Kelvin 引出 | [复核](zh-CN/jlceda-project-design/references/pcb.md) |
+| 多路输出 | 三路八种开关组合、共享输入功率、重复通道、双板连接器与逐脚线束 | [脚本与复核](zh-CN/jlceda-project-design/references/multi-output.md) |
+| 上电 | 热插拔浪涌、限流、负载开关软启动、二次跌落、欠压与复位释放时间 | [脚本与复核](zh-CN/jlceda-project-design/references/startup.md) |
+| 动态负载 | 对齐同步波形，核算稳压器输入输出、LDO 压差与负载端余量 | [脚本](zh-CN/jlceda-project-design/scripts/check_rail.py) |
+| USB 供电 | CC、VBUS 电流与压降、正反插、充电和边充边用路径 | [复核](zh-CN/jlceda-project-design/references/usb-c-sink.md) |
+
+</details>
+
+<details>
+<summary><b>04　ADC 采样与干扰排查</b> · 找出偏移、首样异常和电源噪声</summary>
+
+| 环节 | 已有功能 | 入口 |
+|---|---|---|
+| 采样建立 | 源阻抗、采样保持时间、RC 滤波和参考电压，按输入条件判断裕量 | [脚本与复核](zh-CN/jlceda-project-design/references/adc-review.md) |
+| 原始数据 | 分组比较码值、偏移与波动，分开统计读取失败、通道切换和首样异常 | [脚本](zh-CN/jlceda-project-design/scripts/check_adc.py) |
+| PWM 与混叠 | 触发窗口、逐通道间隔、纹波与谐波折叠频率、占空比变化 | [脚本](zh-CN/jlceda-project-design/scripts/check_sampling.py) |
+| 射频干扰 | 对比发射前后供电跌落、模拟与数字回流、参考端及输入端波形 | [复核](zh-CN/jlceda-project-design/references/rail-review.md) |
+
+可用于电压电流采集、电池监测、电机控制、传感器、无线终端及多通道 MCU 采样。结论取决于实际输入数据。
+
+</details>
+
+<details>
+<summary><b>05　嵌入式硬件与调试</b> · 上电不启动、下载失败和反向供电</summary>
+
+| 环节 | 已有功能 | 入口 |
+|---|---|---|
+| MCU 最小系统 | 电源域、晶振与外部时钟、复位、启动绑带、SWD/JTAG、自动下载 | [复核](zh-CN/jlceda-project-design/references/debug-power.md) |
+| 接口电平 | 推挽 GPIO 高低电平裕量、I²C 上拉阻值区间和不同电源域 | [脚本](zh-CN/jlceda-project-design/scripts/check_limits.py) |
+| 掉电异常 | 检查调试器或串口反灌、关机仍亮、绑带采样窗口与复位时序 | [脚本](zh-CN/jlceda-project-design/scripts/check_debug.py) |
+| 插拔故障 | 分别核对 Type-C 正反插、数据脚、受电和拔线复位路径 | [复核](zh-CN/jlceda-project-design/references/usb-c-sink.md) |
+
+</details>
+
+<details>
+<summary><b>06　器件选型和预算控制</b> · 常备低价料、替代与多轮改版</summary>
+
+| 环节 | 已有功能 | 入口 |
+|---|---|---|
+| 选型与询价 | 先满足规格，优先量大常备通用料，按实际小批量核对库存、阶梯价和起订量 | [复核](zh-CN/jlceda-project-design/references/bom-budget.md) |
+| 缺货与降本 | 比较总采购价、交期和替代方案。已打板时逐项核实同封装、焊盘、引脚、功能与极性 | [复核](zh-CN/jlceda-project-design/references/schematic.md) |
+| 预算 | 保留原始上限和批准记录，分开列单板、整套和整批，计入重复通道、线束和未报价项 | [脚本](zh-CN/jlceda-project-design/scripts/check_bom_budget.py) |
+| 改版 | 展示上轮与本轮差额、贵料原因和节省额。未明确批准增加金额与范围时暂停超支方案 | [流程](zh-CN/jlceda-project-design/references/design-brief.md) |
+
+</details>
+
+<details>
+<summary><b>07　仿真、制造与交付</b> · 从设计文件到实物复测</summary>
+
+| 环节 | 已有功能 | 入口 |
+|---|---|---|
+| 仿真 | 使用已有模型与求解器，或读取已完成结果，生成本地 HTML 报告 | [脚本](zh-CN/jlceda-project-design/references/simulation.md) |
+| 文件一致性 | 原理图与 PCB 网表、实体焊盘、BOM、贴片坐标、已装与不贴装状态核对 | [脚本](zh-CN/jlceda-project-design/references/exports.md) |
+| 打样前 | 复查 Gerber、钻孔、板框、阻焊、正反面预览、原生 DRC 和飞线 | [复核](zh-CN/jlceda-project-design/references/pcb.md) |
+| 工程保护 | 修改前备份、确认版本与页面、断线后恢复、保存后重读和比对 | [流程](zh-CN/jlceda-project-design/references/first-connect.md) |
+| 实测改进 | 记录仪器和工况、测量点、复现方法、原因假设、修改前后同条件数据与遗留问题 | [复核](zh-CN/jlceda-project-design/references/rail-review.md) |
+
+</details>
+
+
+![BB90 三路电源功率板与信号板](docs/power-1.png)
 
 ## 先画一个小电路
 
@@ -50,7 +189,15 @@ python -B scripts/draft.py examples/schematic.json
 
 ## 工程展示 · 点击每层放大
 
-以下来自已有工程快照。按物理叠层从顶向下排列，底面未镜像。青色显示走线和铜区，金色为简化焊盘，灰色为过孔。图形按工程数据重绘，异形焊盘、弧线、热焊盘和孔可能简化，省略丝印、阻焊等非铜图层。仅供浏览。案例不代表新脚本自动完成整板，也不代表实板测试通过。
+以下 20 张图由嘉立创 EDA 专业版 4.1.148 逐层截取原生 PCB 画布，按物理叠层从顶向下排列，底层未镜像。颜色由编辑器的网络和图层配置决定。保留板框及多层焊盘。截图供浏览，实际生产以复核后的制造文件为准。
+
+### 3D 装配预览
+
+WS63 | Buck200W RevD
+:---:|:---:
+<a href="docs/ws63-3d.png"><img src="docs/ws63-3d.png" width="215" alt="WS63 3D"></a> | <a href="docs/buck-3d.png"><img src="docs/buck-3d.png" width="425" alt="Buck200W RevD 3D"></a>
+
+已有工程的 3D 预览，Buck 图截取自编辑器画布区域。模型外观仅供参考，不能据此认定装配间隙或实测性能。
 
 ### BB90 三路实验电源 · 六层功率板
 
@@ -113,16 +260,16 @@ L4 IN3 | L5 IN4 | L6 BOTTOM
 
 ## 安装与工具目录
 
-本次新功能请下载 main 源码。下方独立 ZIP 为历史发布渠道，内容可能较旧。
+首次安装可直接下载下方对应语言的独立 ZIP。需要查看工程截图和最新开发内容时可下载 main 源码。
 
 | 语言 | 独立下载 | 安装与使用 | 技能入口 |
 | --- | --- | --- | --- |
-| 简体中文 | [中文版 ZIP](https://github.com/guo87g9/jlceda-project-design/releases/latest/download/jlceda-project-design-zh-CN.zip) | [中文教程](zh-CN/jlceda-project-design/START-HERE.md) | [SKILL.md](zh-CN/jlceda-project-design/SKILL.md) |
-| English | [English ZIP](https://github.com/guo87g9/jlceda-project-design/releases/latest/download/jlceda-project-design-en.zip) | [Getting started](en/jlceda-project-design/START-HERE.md) | [SKILL.md](en/jlceda-project-design/SKILL.md) |
+| 简体中文 | [中文版 ZIP](https://github.com/Namouhu/jlceda-project-design/releases/latest/download/jlceda-project-design-zh-CN.zip) | [中文教程](zh-CN/jlceda-project-design/START-HERE.md) | [SKILL.md](zh-CN/jlceda-project-design/SKILL.md) |
+| English | [English ZIP](https://github.com/Namouhu/jlceda-project-design/releases/latest/download/jlceda-project-design-en.zip) | [Getting started](en/jlceda-project-design/START-HERE.md) | [SKILL.md](en/jlceda-project-design/SKILL.md) |
 
 ## 快速安装
 
-[下载 main 最新源码](https://github.com/guo87g9/jlceda-project-design/archive/refs/heads/main.zip)，解压后按语言选择子目录。上表独立 ZIP 对应最近一次正式发布。
+[下载 main 最新源码](https://github.com/Namouhu/jlceda-project-design/archive/refs/heads/main.zip)，解压后按语言选择子目录。上表独立 ZIP 对应最近一次正式发布。
 
 选择一种语言，解压后进入含 `SKILL.md` 的 `jlceda-project-design` 文件夹。两个版本共用同一技能名，安装一个即可。如果下载的是整个仓库，请先进入 `zh-CN` 或 `en` 目录。
 

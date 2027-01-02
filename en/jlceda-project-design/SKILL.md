@@ -7,6 +7,8 @@ metadata:
 
 # JLCEDA and EasyEDA Pro circuit design
 
+**Ask in rounds before new designs.** Wait for each answer. Write a [full project-specific prompt and separate budget](references/design-brief.md) with module constraints, sources, tests, original cap, previous cost, new total, delta and unknowns. Obtain explicit approval before design. Preserve existing decisions for read-only work and in-scope continuations.
+
 For automatic schematic generation and arrangement, PCB placement and routing, BGA escape or differential pairs, follow [module drafts](references/draft.md). Use [case studies](references/cases.md) for review and [revision checks](references/relayout.md) after drawing edits. Treat all generated geometry as proposals.
 
 Before selection or revision follow [sourcing and budget controls](references/bom-budget.md). Prefer inexpensive high-volume parts in stock. Compare each revision with the original budget, approved limit and previous total. Never raise a limit or implement an overrun without explicit user approval.

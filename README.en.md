@@ -1,12 +1,32 @@
 # JLCEDA / EasyEDA Pro Circuit Design Skill
 
-[简体中文](README.md) · **English** · [Releases](https://github.com/guo87g9/jlceda-project-design/releases) · [MIT](LICENSE)
+[简体中文](README.md) · **English** · [Releases](https://github.com/Namouhu/jlceda-project-design/releases) · [MIT](LICENSE)
 
 **Start with an LED or audit an existing board.**
 
-[Get current source and examples](https://github.com/guo87g9/jlceda-project-design/archive/refs/heads/main.zip) · [First circuit](en/jlceda-project-design/references/draft.md) · [Five case studies](en/jlceda-project-design/references/cases.md) · [Install](en/jlceda-project-design/START-HERE.md)
+[Get current source and examples](https://github.com/Namouhu/jlceda-project-design/archive/refs/heads/main.zip) · [First circuit](en/jlceda-project-design/references/draft.md) · [Five case studies](en/jlceda-project-design/references/cases.md) · [Install](en/jlceda-project-design/START-HERE.md)
 
-![BB90 power and signal boards](docs/boards.png)
+## Ask first, then design
+
+**Requirements in rounds → full prompt written by the assistant → itemized budget → explicit approval → design**
+
+Start with your use case. The assistant asks about worst-case loads, quantity, cost ceiling, interfaces, construction, verification and scope in small rounds. Review the [full worked prompt and budget](en/jlceda-project-design/references/design-brief.md) before edits. The example estimates 125 CNY for five sets under a 150 CNY cap, with 25 CNY remaining. Estimates are illustrative. Unknown prices stay open and scope approval never increases the cap.
+
+## Capability guide
+
+| Area | Supported work |
+|---|---|
+| [Schematics](en/jlceda-project-design/references/schematic.md) | Architecture, pin mapping, module drafts, wiring checks, net and assembly differences, ECO |
+| [PCB](en/jlceda-project-design/references/board-review.md) | Stack selection, placement, path costs, BGA escape, differential drafts, clearance, copper losses and thermal estimates |
+| [Power](en/jlceda-project-design/references/multi-output.md) | Eight three-output combinations, harnesses, startup, inrush, rail margins, high-current paths and Kelvin sensing |
+| [ADC](en/jlceda-project-design/references/sampling.md) | Settling, channel switching, PWM windows, aliasing, reference noise and RF comparisons |
+| [Embedded](en/jlceda-project-design/references/debug-power.md) | Reset, straps, GPIO, I²C pull-ups, clocks, USB-C, programming and reverse power |
+| [Cost](en/jlceda-project-design/references/bom-budget.md) | Inventory evidence, sourcing, pin-compatible alternatives, quantity tiers and revision budget checks |
+| [Delivery](en/jlceda-project-design/references/exports.md) | Simulation reports, placement and BOM checks, Gerber review, backup, recovery and measured retests |
+
+Operators perform assembly and bench measurements. Use the results for fault isolation, controlled revisions and repeatable regression checks.
+
+![BB90 power and signal boards](docs/power-1.png)
 
 ## First run
 
@@ -35,7 +55,15 @@ Expect OK and then six terminals and three wires. Review J1 supply, R1 current l
 
 ## Board gallery
 
-Click each physical layer to enlarge. All views look down from the top. Turquoise indicates traces and copper, gold simplified pads and gray vias. Reconstructed previews omit non-copper layers and approximate shapes, holes and thermals. Existing projects demonstrate review scope. They do not certify fabrication, bench results or end-to-end autorouting.
+All 20 layer images are native JLCEDA Pro 4.1.148 canvas captures in physical stack order, viewed from above. Click to enlarge. Colors follow editor settings. Verify manufacturing exports independently.
+
+### 3D assembly previews
+
+WS63 | Buck200W RevD
+:---:|:---:
+<a href="docs/ws63-3d.png"><img src="docs/ws63-3d.png" width="215" alt="WS63 3D"></a> | <a href="docs/buck-3d.png"><img src="docs/buck-3d.png" width="425" alt="Buck200W RevD 3D"></a>
+
+Existing 3D previews, with the Buck editor capture cropped to the board area. Verify clearances and performance independently.
 
 ### BB90 three-output supply · six-layer power board
 
@@ -98,16 +126,16 @@ L4 IN3 | L5 IN4 | L6 BOTTOM
 
 ## Installation and tools
 
-Use main for these examples. Release archives below may lag behind.
+Download one language package below or use main for the full gallery and development files.
 
 | Language | Download | Setup | Skill entry |
 | --- | --- | --- | --- |
-| English | [English ZIP](https://github.com/guo87g9/jlceda-project-design/releases/latest/download/jlceda-project-design-en.zip) | [Getting started](en/jlceda-project-design/START-HERE.md) | [SKILL.md](en/jlceda-project-design/SKILL.md) |
-| 简体中文 | [中文版 ZIP](https://github.com/guo87g9/jlceda-project-design/releases/latest/download/jlceda-project-design-zh-CN.zip) | [中文教程](zh-CN/jlceda-project-design/START-HERE.md) | [SKILL.md](zh-CN/jlceda-project-design/SKILL.md) |
+| English | [English ZIP](https://github.com/Namouhu/jlceda-project-design/releases/latest/download/jlceda-project-design-en.zip) | [Getting started](en/jlceda-project-design/START-HERE.md) | [SKILL.md](en/jlceda-project-design/SKILL.md) |
+| 简体中文 | [中文版 ZIP](https://github.com/Namouhu/jlceda-project-design/releases/latest/download/jlceda-project-design-zh-CN.zip) | [中文教程](zh-CN/jlceda-project-design/START-HERE.md) | [SKILL.md](zh-CN/jlceda-project-design/SKILL.md) |
 
 ## Install
 
-For the [latest main snapshot](https://github.com/guo87g9/jlceda-project-design/archive/refs/heads/main.zip), unzip and select a language folder. The individual ZIPs above track the latest tagged release.
+For the [latest main snapshot](https://github.com/Namouhu/jlceda-project-design/archive/refs/heads/main.zip), unzip and select a language folder. The individual ZIPs above track the latest tagged release.
 
 Choose one edition. Unzip the package and open the `jlceda-project-design` directory containing `SKILL.md`. If you cloned this repository, use `en/jlceda-project-design` or `zh-CN/jlceda-project-design`. Both editions share the same skill ID.
 

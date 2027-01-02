@@ -8,6 +8,7 @@ NAME = "jlceda-project-design"
 ROOT = Path(__file__).resolve().parent.parent
 # Copy only the published files. Write SKILL.md last so incomplete copies stay inactive.
 FILES = (
+    "references/design-brief.md",
     "scripts/draft.py",
     "references/draft.md",
     "references/cases.md",
